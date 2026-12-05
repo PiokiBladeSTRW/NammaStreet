@@ -23,11 +23,11 @@ function updateStats() {
   const stats = document.querySelectorAll(".gov-stat h2");
   const pending = allIssues.filter(i => i.status === "Pending" || i.status === "Disputed").length;
   const resolved = allIssues.filter(i => i.status === "Resolved" || i.status === "Pending Resolved").length;
-  if (stats.length >= 3) {
-    stats[0].textContent = allIssues.length;
-    stats[1].textContent = pending;
-    stats[2].textContent = resolved;
-  }
+
+  stats[0].textContent = allIssues.length;
+  stats[1].textContent = pending;
+  stats[2].textContent = resolved;
+  
 }
 
 function renderTable() {
