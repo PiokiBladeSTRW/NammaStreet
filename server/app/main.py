@@ -60,3 +60,7 @@ def change_status(
         raise HTTPException(status_code=404, detail="Issue not found")
     
     return {"status": "ok"}
+
+@app.get("/api/wards/scores")
+def ward_scores():
+    return manager.get_ward_scores()
