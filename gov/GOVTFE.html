@@ -11,8 +11,6 @@
 
 <body class="official-body">
 
-<a class="skip-link" href="#overview">Skip to main content</a>
-
 <div class="gov-dashboard">
 
     <!-- TOP BAR -->
@@ -35,52 +33,35 @@
 
     </header>
 
-
     <!-- MAIN -->
     <main class="gov-main">
 
         <header class="gov-header">
-
             <div>
                 <h1>Government Dashboard</h1>
                 <p>See every civic complaint and how each ward is responding.</p>
             </div>
 
-            <div class="gov-header-tools">
-
-                <div class="text-size" role="group" aria-label="Text size">
-                    <span>Text size</span>
-                    <button type="button" data-size="100%" aria-label="Normal text" aria-pressed="true">A</button>
-                    <button type="button" data-size="112.5%" aria-label="Large text" aria-pressed="false">A</button>
-                    <button type="button" data-size="125%" aria-label="Extra large text" aria-pressed="false">A</button>
+            <div class="gov-profile">
+                <div class="gov-avatar" aria-hidden="true">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Central Authority</small>
                 </div>
-
-                <div class="gov-profile">
-                    <div class="gov-avatar" aria-hidden="true">A</div>
-                    <div>
-                        <strong>Administrator</strong>
-                        <small>Central Authority</small>
-                    </div>
-                </div>
-
             </div>
-
         </header>
 
-
         <!-- SUMMARY -->
-        <section id="overview" aria-labelledby="overview-title">
-
+        <section id="overview">
             <div class="gov-section-title">
                 <div>
-                    <h2 id="overview-title">Summary</h2>
+                    <h2>Summary</h2>
                     <p>Complaints from all 369 wards</p>
                 </div>
                 <span class="ward-count">369 wards</span>
             </div>
 
             <div class="gov-stats">
-
                 <div class="gov-stat">
                     <p>Total complaints</p>
                     <h2>0</h2>
@@ -98,23 +79,20 @@
                     <h2 class="green-text">0</h2>
                     <small>Confirmed by citizens</small>
                 </div>
-
             </div>
-
         </section>
 
-
         <!-- WARD MAP -->
-        <section class="gov-panel" id="wards" aria-labelledby="wards-title">
-
+        <section class="gov-panel" id="wards">
             <div class="gov-panel-heading">
-                <h2 id="wards-title">Ward map</h2>
-                <p>Enter a ward number to see where it is and the problems reported inside it.</p>
+                <div>
+                    <h2>Ward map</h2>
+                    <p>Enter a ward number to see where it is and the problems reported inside it.</p>
+                </div>
             </div>
 
             <div class="ward-layout">
-
-                <div>
+                <div class="ward-sidebar-controls">
                     <form id="ward-form" class="ward-form">
                         <div>
                             <label for="ward-number">Ward number</label>
@@ -130,7 +108,7 @@
                         <h3 id="ward-title"></h3>
                         <p id="ward-counts"></p>
                     </div>
-                    <ul id="ward-problems" aria-label="Complaints in this ward"></ul>
+                    <ul id="ward-problems"></ul>
 
                     <p class="ward-or">Or choose from the list</p>
                     <div class="ward-controls">
@@ -142,31 +120,27 @@
                     <p class="ward-info"><strong>369</strong> wards under administration</p>
                 </div>
 
-                <div id="ward-map" aria-label="Map of the selected ward"></div>
-
+                <div id="ward-map"></div>
             </div>
-
         </section>
 
-
         <!-- ALL COMPLAINTS -->
-        <section class="gov-panel" id="complaints" aria-labelledby="complaints-title">
-
+        <section class="gov-panel" id="complaints">
             <div class="gov-panel-heading">
                 <div>
-                    <h2 id="complaints-title">All complaints</h2>
+                    <h2>All complaints</h2>
                     <p>Every complaint sent in by citizens.</p>
                 </div>
                 <span class="record-count">Central records</span>
             </div>
 
-            <div class="closure-rule" role="note">
+            <div class="closure-rule">
                 <strong>Citizen-verified closure:</strong> Marking a complaint fixed moves it to
                 <em>Waiting for citizen check</em>. A case closes only after the reporter or nearby
                 residents confirm the fix, or after 7 days with no objection.
             </div>
 
-            <div class="status-tabs" role="group" aria-label="Quick status filter">
+            <div class="status-tabs">
                 <button type="button" class="status-tab active" data-status="all">All</button>
                 <button type="button" class="status-tab" data-status="Pending">Pending</button>
                 <button type="button" class="status-tab" data-status="Pending Resolved">Waiting on citizen</button>
@@ -174,31 +148,26 @@
             </div>
 
             <div class="complaint-filters">
-
-                <label for="complaint-search" class="sr-only" style="position:absolute;left:-9999px;">Search complaints</label>
                 <input type="text" id="complaint-search" placeholder="Search by complaint number or issue">
 
-                <label for="status-filter" class="sr-only" style="position:absolute;left:-9999px;">Filter by status</label>
                 <select id="status-filter">
                     <option value="all">All statuses</option>
                     <option value="Pending">Pending</option>
                     <option value="Pending Resolved">Fixed, waiting for citizen to confirm</option>
                     <option value="Resolved">Fixed and confirmed</option>
                 </select>
-
             </div>
 
             <div class="gov-table-wrapper">
-
                 <table class="gov-table">
                     <thead>
                         <tr>
-                            <th scope="col">Complaint no.</th>
-                            <th scope="col">Issue</th>
-                            <th scope="col">Ward</th>
-                            <th scope="col">Category</th>
-                            <th scope="col">Status</th>
-                            <th scope="col">Department</th>
+                            <th>Complaint no.</th>
+                            <th>Issue</th>
+                            <th>Ward</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Department</th>
                         </tr>
                     </thead>
                     <tbody id="complaint-table"></tbody>
@@ -207,24 +176,19 @@
                 <p id="empty-message" class="empty-message" hidden>
                     No complaints match. Clear the search or choose a different status.
                 </p>
-
             </div>
-
         </section>
 
-
         <!-- WARD PERFORMANCE -->
-        <section class="gov-panel" id="performance" aria-labelledby="performance-title">
-
+        <section class="gov-panel" id="performance">
             <div class="gov-panel-heading">
                 <div>
-                    <h2 id="performance-title">Ward progress</h2>
+                    <h2>Ward progress</h2>
                     <p>How many complaints each ward has resolved and had confirmed by residents.</p>
                 </div>
             </div>
 
             <div class="performance-grid"></div>
-
         </section>
 
         <footer class="gov-footer">
@@ -240,23 +204,7 @@
 </div>
 
 <script>
-/* Text size choice: remembered on this device */
 (function () {
-    var root = document.documentElement;
-    var buttons = document.querySelectorAll('.text-size button');
-    function apply(size) {
-        root.style.fontSize = size;
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.size === size ? 'true' : 'false'); });
-    }
-    try { var saved = localStorage.getItem('ns-text-size'); if (saved) apply(saved); } catch (e) {}
-    buttons.forEach(function (b) {
-        b.addEventListener('click', function () {
-            apply(b.dataset.size);
-            try { localStorage.setItem('ns-text-size', b.dataset.size); } catch (e) {}
-        });
-    });
-
-    /* Keep active state on nav links when clicked */
     var navLinks = document.querySelectorAll('.gov-navigation .gov-link');
     navLinks.forEach(function (link) {
         link.addEventListener('click', function () {
@@ -265,7 +213,6 @@
         });
     });
 
-    /* Sync quick status tabs with the #status-filter dropdown */
     var statusSelect = document.getElementById('status-filter');
     var statusTabs = document.querySelectorAll('.status-tab');
     function syncTabs(val) {
@@ -284,7 +231,6 @@
         syncTabs(statusSelect.value);
     });
 
-    /* Close image modal on Escape */
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
             var modal = document.getElementById('img-modal');
