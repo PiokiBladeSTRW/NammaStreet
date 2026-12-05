@@ -220,6 +220,151 @@
         </div>
 
     </div>
+    <div class="popup-overlay" id="reportPopup">
+  <div class="complaint-popup">
+    <div class="popup-header">
+      <div>
+        <h2 id="popupTitle">What's the problem?</h2>
+        <p id="popupSub">Choose a category</p>
+      </div>
+      <button class="close-popup" onclick="closeReport()">×</button>
+    </div>
+
+    <!-- Step 1: categories -->
+    <div id="step1"><div class="category-grid" id="categoryGrid"></div></div>
+
+    <!-- Step 2: sub-categories -->
+    <div id="step2" style="display:none">
+      <button class="back-btn" onclick="goStep(1)">← Back</button>
+      <div id="subList"></div>
+    </div>
+
+    <!-- Step 3: details -->
+    <div id="step3" style="display:none">
+      <button class="back-btn" onclick="goStep(2)">← Back</button>
+      <div class="selected-box" id="selectedBox"></div>
+
+      <div class="form-group">
+        <label>Location</label>
+        <button class="location-button" onclick="getLocation()">📍 Use my current location</button>
+        <p id="locText" class="hint-text">No location chosen yet</p>
+      </div>
+
+      <div class="form-group">
+        <label>Photo</label>
+        <div class="upload-box">
+          <span>📷</span>
+          <p>Add a clear photo of the problem</p>
+          <input type="file" id="photoInput" accept="image/*">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Description (optional)</label>
+        <textarea id="descInput" rows="3" placeholder="Near the temple, about 2 ft wide"></textarea>
+      </div>
+
+      <button class="submit-report" onclick="submitReport()">Submit report</button>
+    </div>
+  </div>
+</div>
+<script>
+const TAXONOMY = {
+  "Roads & Footpaths": {icon:"🛣️", route:"GBA City Corp – Roads & Infra", subs:[
+    "Potholes / damaged road surface","Road dug up and left unrestored",
+    "Broken, uneven, or missing footpath slabs","Footpath encroachment",
+    "Unscientific or damaged speed breakers","Missing road signage or faded crossings"]},
+  "Solid Waste & Sanitation": {icon:"🗑️", route:"GBA City Corp – Solid Waste Mgmt", subs:[
+    "Garbage blackspot / illegal dumping","Door-to-door collection not happening",
+    "Overflowing public dustbins","C&D debris dumped on road","Dead animal removal",
+    "Open burning of garbage","Unclean or locked public toilets"]},
+  "Water Supply": {icon:"🚰", route:"BWSSB", subs:[
+    "Burst or leaking drinking water pipe","No water supply / irregular supply",
+    "Contaminated, muddy, or foul-smelling water","Low water pressure"]},
+  "Drainage & Sewage": {icon:"💧", route:"BWSSB (Sewage) / GBA Corp (Stormwater)", subs:[
+    "Overflowing manhole / sewage leak","Missing or broken manhole cover",
+    "Blocked stormwater drain","Waterlogging / street flooding"]},
+  "Streetlights & Electrical": {icon:"💡", route:"GBA City Corp / BESCOM", subs:[
+    "Streetlight not working / dark stretch","Streetlight glowing during daytime",
+    "Leaning, damaged, or exposed electrical pole","Low-hanging, snapped, or sparking wires",
+    "Open or sparking transformer box"]},
+  "Parks, Trees & Public Spaces": {icon:"🌳", route:"GBA City Corp – Horticulture / Forestry", subs:[
+    "Fallen tree or branch blocking road/footpath","Dead or dangerously leaning tree",
+    "Illegal tree cutting","Poorly maintained park / broken equipment","Lake pollution or encroachment"]},
+  "Public Health & Animals": {icon:"🐕", route:"GBA City Corp – Health / Animal Husbandry", subs:[
+    "Mosquito breeding / fogging requested","Stray dog menace / aggressive pack",
+    "Stray cattle blocking traffic","Unhygienic food stall / commercial waste"]},
+  "Buildings & Urban Violations": {icon:"🏗️", route:"GBA City Corp – Town Planning / Revenue", subs:[
+    "Unauthorized construction / setback violation","Illegal hoardings, flexes, or banners",
+    "Noise pollution from construction or commercial sites","Vacant plot overgrown with weeds and garbage"]},
+  "Other / Custom": {icon:"📝", route:"GBA City Corp – General Ward Triage", subs:[
+    "Other street-level issue"]}
+};
+
+let chosenCat = "", chosenSub = "", chosenLoc = null;
+const $ = id => document.getElementById(id);
+
+function openReport(){
+  $("reportPopup").style.display = "flex";
+  goStep(1);
+}
+function closeReport(){ $("reportPopup").style.display = "none"; }
+
+function goStep(n){
+  [1,2,3].forEach(i => $("step"+i).style.display = (i===n) ? "block" : "none");
+  const titles = {
+    1:["What's the problem?","Choose a category"],
+    2:[chosenCat,"Now pick what best describes it"],
+    3:["Add details","Almost done"]
+  };
+  $("popupTitle").textContent = titles[n][0];
+  $("popupSub").textContent = titles[n][1];
+}
+
+// Step 1: build category cards
+$("categoryGrid").innerHTML = Object.keys(TAXONOMY).map(name =>
+  `<button class="cat-card" onclick="pickCategory('${name.replace(/'/g,"\\'")}')">
+     <span>${TAXONOMY[name].icon}</span>${name}</button>`).join("");
+
+// Step 2: build sub-category list for the chosen category
+function pickCategory(name){
+  chosenCat = name;
+  $("subList").innerHTML = TAXONOMY[name].subs.map((s,i) =>
+    `<button class="sub-item" onclick="pickSub(${i})">${s}</button>`).join("");
+  goStep(2);
+}
+
+// Step 3: show what they picked + where it will be routed
+function pickSub(i){
+  chosenSub = TAXONOMY[chosenCat].subs[i];
+  $("selectedBox").innerHTML =
+    `<b>${chosenCat}</b><br>${chosenSub}<small>Goes to: ${TAXONOMY[chosenCat].route}</small>`;
+  goStep(3);
+}
+
+function getLocation(){
+  if(!navigator.geolocation) return alert("Your browser can't share location.");
+  navigator.geolocation.getCurrentPosition(p => {
+    chosenLoc = {lat:p.coords.latitude, lng:p.coords.longitude};
+    $("locText").textContent = "Location set ✓ (" + chosenLoc.lat.toFixed(4) + ", " + chosenLoc.lng.toFixed(4) + ")";
+  }, () => alert("Location is blocked. Allow it in your browser settings."));
+}
+
+function submitReport(){
+  if(!chosenLoc) return alert("Please add the location first.");
+  const fd = new FormData();
+  fd.append("category", chosenCat);
+  fd.append("subcategory", chosenSub);
+  fd.append("lat", chosenLoc.lat);
+  fd.append("lng", chosenLoc.lng);
+  fd.append("description", $("descInput").value);
+  if($("photoInput").files[0]) fd.append("photo", $("photoInput").files[0]);
+  // Later: fetch("/api/issues", {method:"POST", body: fd});
+  console.log([...fd.entries()]);
+  alert("Report submitted! (demo)");
+  closeReport();
+}
+</script>
 
 </body>
 </html>
