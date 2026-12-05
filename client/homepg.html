@@ -11,6 +11,35 @@
 
     <!-- Main CSS (must be in the same folder as this file) -->
     <link rel="stylesheet" href="homestyle.css">
+
+    <style>
+        .brand-title {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .brand-title .en,
+        .brand-title .kn {
+            display: inline-block;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .brand-title .kn {
+            position: absolute;
+            left: 0;
+            top: 0;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(6px);
+        }
+        .brand-title:hover .en {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+        .brand-title:hover .kn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
 </head>
 
 <body>
@@ -20,7 +49,10 @@
         <!-- NAVBAR -->
         <header class="navbar">
             <div class="brand">
-                <h1>NammaStreet</h1>
+                <h1 class="brand-title">
+                <span class="en">NammaStreet</span>
+                <span class="kn">ನಮ್ಮ ರಸ್ತೆಗಳು</span>
+                </h1>
                 <p>Your city. Your voice. Our responsibility.</p>
             </div>
             <nav class="nav-links">

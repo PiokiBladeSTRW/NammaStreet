@@ -1,6 +1,11 @@
 const API = "http://127.0.0.1:8000";
 let allIssues = [];
 
+function openImage(src) {
+  document.getElementById("img-modal-src").src = src;
+  document.getElementById("img-modal").style.display = "flex";
+}
+
 async function loadDashboard() {
   const res = await fetch(`${API}/api/issues`);
   allIssues = await res.json();
@@ -55,7 +60,12 @@ function renderTable() {
   tbody.innerHTML = filtered.map(i => `
     <tr>
       <td>#NS${i.id}</td>
-      <td>${i.title}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:10px;">
+          ${i.image_url ? `<img src="${API}${i.image_url}" onclick="openImage('${API}${i.image_url}')" style="width:42px;height:42px;object-fit:cover;border-radius:6px;cursor:zoom-in;flex-shrink:0;" alt="Issue photo">` : ""}
+          <span>${i.title}</span>
+        </div>
+      </td> 
       <td>Ward ${i.ward}</td>
       <td>${i.category}</td>
       <td>
