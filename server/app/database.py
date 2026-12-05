@@ -106,3 +106,63 @@ class db_handler:
         conn.close()    
 
         return [dict(row) for row in rows]
+
+    def update_status(self, issue_id: int, status: str) -> bool:
+        conn = sqlite3.connect(self.DB_NAME)
+        cursor = conn.cursor()
+
+        now = datetime.now().timestamp()
+
+        if(status == "Resolved"):
+            cursor.execute("UPDATE issues SET status = ?, time_resolved = ? WHERE id = ?", (status, now, issue_id))
+        elif(status == "Pending Resolved"):
+            cursor.execute("UPDATE issues SET status = ?, time_pended_resolved = ? WHERE id = ?", (status, now, issue_id))
+        else:
+            cursor.execute("UPDATE issues SET status = ? WHERE id = ?", (status, issue_id))
+
+        success = cursor.rowcount >0
+        conn.commit()
+        conn.close()
+
+        return success
+
+    def get_ward_scores(self) -> list[dict]:
+        conn = sqlite3.connect(self.DB_NAME)
+        conn.row_factory = sqlite3.Row
+
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT
+                ward,
+                corp,
+                COUNT(*) AS total,
+                SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END) AS resolved
+            FROM issues
+            GROUP BY ward
+            ORDER BY ward ASC
+        """)
+
+        rows = cursor.fetchall()
+        conn.close()
+
+
+        results = []
+        for r in rows:
+            total = r["total"]
+            resolved = r["resolved"] or 0
+
+            if(total > 0):
+                score = round((resolved/total) * 100)
+            else:
+                score = 0
+
+            results.append({
+                "ward": r["ward"],
+                "corp": r["corp"],
+                "total": total,
+                "resolved": resolved,
+                "score": score,
+            })
+
+        return results

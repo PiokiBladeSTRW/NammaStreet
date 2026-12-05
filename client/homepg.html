@@ -11,7 +11,35 @@
 
     <!-- Main CSS (must be in the same folder as this file) -->
     <link rel="stylesheet" href="homestyle.css">
-    <!-- <a href="WardScores.html">Ward Scores</a> -->
+
+    <style>
+        .brand-title {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .brand-title .en,
+        .brand-title .kn {
+            display: inline-block;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .brand-title .kn {
+            position: absolute;
+            left: 0;
+            top: 0;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(6px);
+        }
+        .brand-title:hover .en {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+        .brand-title:hover .kn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
 </head>
 
 <body>
@@ -21,12 +49,15 @@
         <!-- NAVBAR -->
         <header class="navbar">
             <div class="brand">
-                <h1>NammaStreet</h1>
+                <h1 class="brand-title">
+                <span class="en">NammaStreet</span>
+                <span class="kn">ನಮ್ಮ ರಸ್ತೆಗಳು</span>
+                </h1>
                 <p>Your city. Your voice. Our responsibility.</p>
             </div>
             <nav class="nav-links">
                 <a href="homepg.html" class="active">Home</a>
-                <a href="#">Ward Scores</a>
+                <a href="WardScore.html">Ward Scores</a>
             </nav>
         </header>
 
@@ -54,14 +85,14 @@
             <section class="right-section">
 
                 <div class="welcome-card">
-                    <p class="small-heading">WELCOME TO NAMMASTREET</p>
+                    <p class="small-heading">WELCOME TO NAMMA STREET</p>
                     <h2>Your city deserves better.</h2>
-                    <p>Discover local issues, raise your voice and help make your neighbourhood better.</p>
+                    <p>Discover local issues and Raise your voice!</p>
                 </div>
 
                 <div class="report-card">
                     <div class="report-icon">+</div>
-                    <h2>Something needs fixing?</h2>
+                    <h2>Need to file a Complaint?</h2>
                     <p>Report civic issues in your neighbourhood and help bring attention to them.</p>
                     <button class="report-button" onclick="openReport()">Report an Issue</button>
                 </div>
@@ -172,6 +203,8 @@
         "Other street-level issue"]}
     };
 
+    const API = "http://127.0.0.1:8000";
+
     let chosenCat = "", chosenSub = "", chosenLoc = null, pickingMode = false;
     const $ = id => document.getElementById(id);
 
@@ -247,73 +280,94 @@
       toast("Tap the map where the problem is.");
     }
 
-    function submitReport(){
+async function submitReport(){
       if(!chosenLoc) return toast("Please add the location first.");
+      if(!$("photoInput").files[0]) return toast("Please upload a photo of the issue.");
+
       const fd = new FormData();
+      fd.append("title", chosenSub);
       fd.append("category", chosenCat);
-      fd.append("subcategory", chosenSub);
+      fd.append("desc", $("descInput").value);
       fd.append("lat", chosenLoc.lat);
       fd.append("lng", chosenLoc.lng);
-      fd.append("description", $("descInput").value);
-      if($("photoInput").files[0]) fd.append("photo", $("photoInput").files[0]);
+      fd.append("image", $("photoInput").files[0]);
 
-      // Later, when the backend is ready:
-      // fetch("/api/issues", {method:"POST", body: fd});
-      console.log([...fd.entries()]);
+      try {
+        const res = await fetch(`${API}/api/issues`, { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) return toast((data.detail || "Verification failed"));
 
-      addPin({title: chosenSub, category: chosenCat, ward: "", lat: chosenLoc.lat, lng: chosenLoc.lng, status: "OPEN", reports: 1});
-
-      // reset the form
-      chosenLoc = null; $("descInput").value = ""; $("photoInput").value = "";
-      closeReport();
-      toast("Report submitted. Thank you!");
+        chosenLoc = null; $("descInput").value = ""; $("photoInput").value = "";
+        closeReport();
+        toast("Report verified & submitted!");
+        loadIssues();
+      } catch {
+        toast("Cannot reach backend server.");
+      }
     }
 
-    /* ==========================================
+   /* ==========================================
        3. MAP
     ========================================== */
     const STATUS_COLORS = {
-      OPEN:"#D64545", CLAIMED_RESOLVED:"#E8A100",
-      VERIFIED_CLOSED:"#2E8B57", DISPUTED:"#7A1020"
-    };
-    const STATUS_LABELS = {
-      OPEN:"Open", CLAIMED_RESOLVED:"Fixed? Needs your check",
-      VERIFIED_CLOSED:"Verified fixed", DISPUTED:"Disputed (still broken)"
+      Pending: "#D64545",
+      "Pending Resolved": "#E8A100",
+      Resolved: "#2E8B57",
+      Disputed: "#7A1020"
     };
 
-    // Sample pins for the demo (the backend will replace these later)
-    const issues = [
-      {title:"Deep pothole near bus stop", category:"Roads & Footpaths", ward:"RR Nagar", lat:12.9266, lng:77.5190, status:"OPEN", reports:7},
-      {title:"Garbage piling at corner", category:"Solid Waste & Sanitation", ward:"Jayanagar", lat:12.9250, lng:77.5830, status:"DISPUTED", reports:4},
-      {title:"Streetlight not working", category:"Streetlights & Electrical", ward:"Koramangala", lat:12.9352, lng:77.6245, status:"CLAIMED_RESOLVED", reports:3},
-      {title:"Sewage overflow on main road", category:"Drainage & Sewage", ward:"Whitefield", lat:12.9698, lng:77.7500, status:"OPEN", reports:9},
-      {title:"Road cave-in after rain", category:"Roads & Footpaths", ward:"RR Nagar", lat:12.9355, lng:77.5140, status:"VERIFIED_CLOSED", reports:2}
-    ];
+    const STATUS_LABELS = {
+      Pending: "Open",
+      "Pending Resolved": "Fixed? Needs your check",
+      Resolved: "Verified fixed",
+      Disputed: "Disputed (still broken)"
+    };
 
     const cityMap = L.map("map").setView([12.9716, 77.5946], 12);
-
-    // CARTO tiles work even when the page is opened as a file
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: "© OpenStreetMap contributors © CARTO",
-      subdomains: "abcd",
-      maxZoom: 20
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "© OpenStreetMap contributors",
+      maxZoom: 19
     }).addTo(cityMap);
 
+    let pinLayer = L.layerGroup().addTo(cityMap);
+
+    async function verifyIssue(id, newStatus) {
+      await fetch(`${API}/api/issues/${id}/status?status=${encodeURIComponent(newStatus)}`, {
+        method: "PATCH"
+      });
+      toast(newStatus === "Resolved" ? "Marked as Verified Fixed!" : "Disputed — sent back to authority.");
+      loadIssues();
+    }
+
     function addPin(i){
+      const color = STATUS_COLORS[i.status] || "#D64545";
+      const label = STATUS_LABELS[i.status] || i.status;
       const pin = L.circleMarker([i.lat, i.lng], {
-        radius: 9 + Math.min(i.reports || 1, 8),
-        color: "#ffffff", weight: 2,
-        fillColor: STATUS_COLORS[i.status], fillOpacity: 0.95
-      }).addTo(cityMap);
+        radius: 10, color: "#ffffff", weight: 2,
+        fillColor: color, fillOpacity: 0.95
+      }).addTo(pinLayer);
+
+      const imgHtml = i.image_url ? `<br><img src="${API}${i.image_url}" style="width:160px;border-radius:6px;margin-top:6px;">` : "";
+      const verifyHtml = i.status === "Pending Resolved"
+        ? `<div style="margin-top:8px;display:flex;gap:6px;">
+             <button onclick="verifyIssue(${i.id}, 'Resolved')" style="background:#2E8B57;color:#fff;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;">✓ Confirm Fixed</button>
+             <button onclick="verifyIssue(${i.id}, 'Disputed')" style="background:#7A1020;color:#fff;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;">✕ Still Broken</button>
+           </div>`
+        : "";
 
       pin.bindPopup(
-        "<b>" + i.title + "</b><br>" +
-        i.category + (i.ward ? " • " + i.ward : "") + "<br>" +
-        "<span style='color:" + STATUS_COLORS[i.status] + ";font-weight:bold'>" +
-        STATUS_LABELS[i.status] + "</span>"
+        `<b>${i.title}</b><br>${i.category} • Ward ${i.ward}<br>` +
+        `<span style="color:${color};font-weight:bold">${label}</span>${imgHtml}${verifyHtml}`
       );
     }
-    issues.forEach(addPin);
+
+    async function loadIssues() {
+      pinLayer.clearLayers();
+      const res = await fetch(`${API}/api/issues`);
+      const list = await res.json();
+      list.forEach(addPin);
+    }
+    loadIssues();
 
     // Tap an empty spot on the map
     let tempMarker = null;

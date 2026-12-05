@@ -1,6 +1,6 @@
 from PIL import Image, ExifTags
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 import math, json
 from shapely.geometry import shape, Point
 
@@ -33,14 +33,14 @@ class ImageVerifier:
 
         camera_ifd = exif.get_ifd(ExifTags.IFD.Exif)
         raw_original_datetime = camera_ifd.get(DateTimeOriginal_id)
-        raw_datetime= exif.get_ifd(DateTime_id)
+        raw_datetime= exif.get(DateTime_id)
 
         # In case of Stripped EXIF
         if not raw_original_datetime or not raw_datetime:
             return 0
 
-        formatted_original_datetime = datetime.strptime(raw_original_datetime, "%Y:%m:%d %H:%M:%s")
-        formatted_datetime = datetime.strptime(raw_datetime, "%Y:%m:%d %H:%M:%s")
+        formatted_original_datetime = datetime.strptime(raw_original_datetime, "%Y:%m:%d %H:%M:%S")
+        formatted_datetime = datetime.strptime(raw_datetime, "%Y:%m:%d %H:%M:%S")
 
         if( not self.image_valid_time(formatted_original_datetime, formatted_datetime)):
            return 0
@@ -61,14 +61,14 @@ class ImageVerifier:
 
         return 1
 
-    def image_valid_time(self, original_datetime: datetime.datetime, modified_datetime: datetime.datetime):
+    def image_valid_time(self, original_datetime: datetime, modified_datetime: datetime):
         
         # Check for Time difference between Original and Modified [10 second for testing so we can show]
-        if( modified_datetime - original_datetime > datetime.timedelta(seconds=10)):
+        if( modified_datetime - original_datetime > timedelta(seconds=10)):
             return 0
 
         # Check for Time difference between Original and Modified
-        if( datetime.now() - original_datetime > datetime.timedelta(hours=5)):
+        if( datetime.now() - original_datetime > timedelta(hours=5)):
             return 0
 
         return 1
@@ -97,12 +97,9 @@ class WardHandler:
         with open(self.DATA_DIR, encoding="utf-8") as f:
             self.WARDS = [(shape(ft["geometry"]), ft["properties"])
                     for ft in json.load(f)["features"]]
-
-    def obtain_ward(self, lat, lng):
-        return 10
-
-    def find_ward(self,lat, lon):
-        point = Point(lon, lat)
+            
+    def obtain_ward(self,lat, lng):
+        point = Point(lng, lat)
         for polygon, props in self.WARDS:
             if polygon.intersects(point):
                 return {

@@ -19,16 +19,26 @@ class IssueManager():
 
         self.UPLOAD_DIR.mkdir(parents= True, exist_ok=True)
 
-        self.category_to_dept ={
-            "Roads": "Roads"
+        self.category_to_dept = {
+            "Roads & Footpaths": "GBA City Corp - Roads & Infra",
+            "Solid Waste & Sanitation": "GBA City Corp - Solid Waste Mgmt",
+            "Water Supply": "BWSSB",
+            "Drainage & Sewage": "BWSSB (Sewage) / GBA Corp (Stormwater)",
+            "Streetlights & Electrical": "GBA City Corp / BESCOM",
+            "Parks, Trees & Public Spaces": "GBA City Corp - Horticulture / Forestry",
+            "Public Health & Animals": "GBA City Corp - Health / Animal Husbandry",
+            "Buildings & Urban Violations": "GBA City Corp - Town Planning / Revenue",
+            "Other / Custom": "GBA City Corp - General Ward Triage",
         }
 
     def create_issue(self, title:str, desc:str, category:str, lat:float, lng:float, image_file):
 
         file_name = self.image_handle(image_file, lat, lng)
 
-        ward= self.wardHandler.obtain_ward(lat, lng)
-        corp ="none"
+        wardData= self.wardHandler.obtain_ward(lat, lng)
+        ward = wardData["ward_id"]
+        corp = wardData["corporation"]
+
         dept = self.category_to_dept.get(category, "Other")
         image_url = f"/uploads/{file_name}"
 
@@ -40,6 +50,12 @@ class IssueManager():
         result = self.db.get_issues(ward, category, status, corp, sort)
 
         return result
+
+    def update_status(self, issue_id: int, status: str):
+        return self.db.update_status(issue_id, status)
+
+    def get_ward_scores(self):
+        return self.db.get_ward_scores() 
         
 
     def image_handle(self, image_file, lat:float, lng:float):
