@@ -21,7 +21,7 @@
         </div>
 
         <nav class="nav-links">
-            <a href="index.html">Home</a>
+            <a href="homepg.html">Home</a>
             <a href="WardScore.html" class="active">Ward Scores</a>
         </nav>
 
@@ -212,22 +212,48 @@
         <p>Your city. Your voice. Our responsibility.</p>
     </footer>
 
-
     <script>
-        const wardFilter = document.getElementById("wardFilter");
+        const API = "http://127.0.0.1:8000";
 
-        wardFilter.addEventListener("change", function () {
+        async function loadWardScores() {
+            const res = await fetch(`${API}/api/wards/scores`);
+            const wards = await res.json();
+            const grid = document.getElementById("ward-grid");
+
+            let totalIssues = 0, totalResolved = 0;
+            grid.innerHTML = wards.map(w => {
+                totalIssues += w.total;
+                totalResolved += w.resolved;
+                const cat = w.score >= 75 ? "high" : w.score >= 45 ? "medium" : "low";
+                const label = cat === "high" ? "High Approval" : cat === "medium" ? "Moderate" : "Low Approval";
+                return `
+                  <div class="ward-card" data-category="${cat}">
+                    <div class="ward-top">
+                      <span class="ward-number">WARD ${String(w.ward).padStart(2, "0")}</span>
+                      <span class="status ${cat}">${label}</span>
+                    </div>
+                    <h3>Ward ${w.ward} (${w.corp})</h3>
+                    <div class="score"><span>Resolution Rate</span><strong>${w.score}%</strong></div>
+                    <div class="progress-track">
+                      <div class="progress-fill ${cat}-fill" style="width: ${w.score}%"></div>
+                    </div>
+                    <p class="ward-description">${w.resolved} of ${w.total} reported issues resolved.</p>
+                  </div>`;
+            }).join("");
+
+            const avg = totalIssues ? Math.round((totalResolved / totalIssues) * 100) : 0;
+            document.getElementById("avg-approval").textContent = `${avg}%`;
+            document.getElementById("verified-fixes").textContent = totalResolved;
+        }
+
+        document.getElementById("wardFilter").addEventListener("change", function () {
             const selected = this.value;
-            const cards = document.querySelectorAll(".ward-card");
-
-            cards.forEach(function (card) {
-                if (selected === "all" || card.dataset.category === selected) {
-                    card.style.display = "block";
-                } else {
-                    card.style.display = "none";
-                }
+            document.querySelectorAll(".ward-card").forEach(card => {
+                card.style.display = (selected === "all" || card.dataset.category === selected) ? "block" : "none";
             });
         });
+
+        loadWardScores();
     </script>
 
 </body>
