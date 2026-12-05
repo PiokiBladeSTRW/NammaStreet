@@ -1,7 +1,11 @@
 # Main.py
 from fastapi import FastAPI, Form, File, UploadFile
+from pathlib import Path
+import uuid, shutil
+import server.app.logic as logic
 
 app = FastAPI()
+imgVerify = logic.ImageVerifier()
 
 @app.post("/api/issues")
 def raise_issue(
@@ -11,8 +15,11 @@ def raise_issue(
     lng: float =  Form(...),
     image: UploadFile = File(...)
 ):
-    # Fetch Full Image and verify EXIF data
-    # If Verified Push onto DB
+
+    if( not imgVerify.is_valid_image(image.file, lat, lng)):
+        return -1
+
+
     pass
 
 @app.get("/api/issues")
