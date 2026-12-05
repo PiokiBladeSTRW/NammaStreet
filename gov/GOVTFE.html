@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NammaStreet | Government Portal</title>
+
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="official-body">
+
+<div class="gov-dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="gov-sidebar">
+
+        <div class="gov-brand">
+            <h1 class="brand-title">
+                <span class="en">NammaStreet</span>
+                <span class="kn">ನಮ್ಮ ರಸ್ತೆಗಳು</span>
+            </h1>
+            <p>Your city. Your voice.<br>Our responsibility.</p>
+        </div>
+
+        <p class="menu-heading">ADMINISTRATION</p>
+
+        <nav class="gov-navigation">
+
+            <a href="#overview" class="gov-link active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#wards" class="gov-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                <span>Ward Selection</span>
+            </a>
+
+            <a href="#complaints" class="gov-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>All Complaints</span>
+            </a>
+
+            <a href="#performance" class="gov-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Ward Performance</span>
+            </a>
+
+        </nav>
+
+        <div class="gov-sidebar-footer">
+            <span class="portal-badge">GBA PORTAL</span>
+            <strong>Central Administration</strong>
+            <p>Bengaluru • 369 Wards</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="gov-main">
+
+        <!-- TOP HEADER -->
+        <header class="gov-header">
+
+            <div>
+                <h1>Government Dashboard</h1>
+                <p>Centralised civic complaint and ward administration</p>
+            </div>
+
+            <div class="gov-profile">
+                <div class="gov-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Central Authority</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="gov-content">
+
+            <!-- OVERVIEW -->
+            <section id="overview">
+
+                <div class="gov-section-title">
+                    <div>
+                        <h2>Administration Overview</h2>
+                        <p>Live monitoring of citizen-reported issues across Bengaluru</p>
+                    </div>
+                    <span class="ward-count">369 WARDS</span>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="gov-stats">
+
+                    <div class="gov-stat stat-total">
+                        <div class="stat-top">
+                            <p>Total Complaints</p>
+                            <span class="stat-dot dot-green"></span>
+                        </div>
+                        <h2>0</h2>
+                        <small>Across all wards</small>
+                    </div>
+
+                    <div class="gov-stat stat-pending">
+                        <div class="stat-top">
+                            <p>Pending</p>
+                            <span class="stat-dot dot-orange"></span>
+                        </div>
+                        <h2 class="orange-text">0</h2>
+                        <small>Awaiting municipal action</small>
+                    </div>
+
+                    <div class="gov-stat stat-resolved">
+                        <div class="stat-top">
+                            <p>Resolved</p>
+                            <span class="stat-dot dot-emerald"></span>
+                        </div>
+                        <h2 class="green-text">0</h2>
+                        <small>Verified &amp; closed</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- COMPACT WARD SELECTION BAR -->
+            <section class="gov-panel ward-bar" id="wards">
+
+                <div class="ward-bar-left">
+                    <h2>Ward Filter</h2>
+                    <p>Narrow down complaints and metrics to a specific ward</p>
+                </div>
+
+                <div class="ward-controls">
+                    <div class="select-group">
+                        <label for="ward-filter">Select Ward</label>
+                        <select id="ward-filter">
+                            <option value="all">All 369 Wards</option>
+                        </select>
+                    </div>
+
+                    <div class="ward-info">
+                        <strong>369</strong>
+                        <span>Active Wards</span>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ALL COMPLAINTS -->
+            <section class="gov-panel" id="complaints">
+
+                <div class="gov-panel-heading">
+                    <div>
+                        <h2>All Citizen Complaints</h2>
+                        <p>Complaints routed from the NammaStreet citizen platform</p>
+                    </div>
+                    <span class="record-count">Central Records</span>
+                </div>
+
+                <div class="complaint-filters">
+                    <div class="search-wrapper">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input
+                            type="text"
+                            id="complaint-search"
+                            placeholder="Search complaint ID, issue, or ward..."
+                        >
+                    </div>
+
+                    <select id="status-filter">
+                        <option value="all">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Pending Resolved">Awaiting Citizen Check</option>
+                        <option value="Resolved">Verified Resolved</option>
+                    </select>
+                </div>
+
+                <div class="gov-table-wrapper">
+                    <table class="gov-table">
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Issue</th>
+                                <th>Ward</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Department</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="complaint-table"></tbody>
+                    </table>
+
+                    <p id="empty-message" class="empty-message" hidden>
+                        No matching complaints found.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- WARD PERFORMANCE -->
+            <section class="gov-panel" id="performance">
+
+                <div class="gov-panel-heading">
+                    <div>
+                        <h2>Ward Performance</h2>
+                        <p>Ward-level resolution overview</p>
+                    </div>
+                </div>
+
+                <div class="performance-grid"></div>
+
+            </section>
+
+            <footer class="gov-footer">
+                NammaStreet © 2026 | Government Administration Portal
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div id="img-modal" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:9999;justify-content:center;align-items:center;cursor:zoom-out;">
+    <img id="img-modal-src" src="" style="max-width:90vw;max-height:90vh;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.5);">
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
