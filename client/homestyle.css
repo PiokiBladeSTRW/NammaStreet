@@ -354,3 +354,40 @@ p {
 .nav-links a:hover {
     transform: translateY(-3px);
 }
+/* REPORT FORM OPTIONS */
+
+.report-option {
+    margin-top: 18px;
+}
+
+.report-option label {
+    display: block;
+    color: var(--primary);
+    font-weight: bold;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.report-option input[type="file"] {
+    width: 100%;
+    font-size: 13px;
+}
+
+.location-button {
+    background: #E8F2EC;
+    color: var(--primary);
+    border: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.report-option textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DCE5DE;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
