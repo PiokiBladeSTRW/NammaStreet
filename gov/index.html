@@ -1,129 +1,102 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>NammaStreet | Government Portal</title>
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="official-body">
 
+<a class="skip-link" href="#overview">Skip to main content</a>
+
 <div class="gov-dashboard">
 
-    <!-- SIDEBAR -->
-
-    <aside class="gov-sidebar">
+    <!-- TOP BAR -->
+    <header class="gov-sidebar">
 
         <div class="gov-brand">
-            <h2>NammaStreet</h2>
-            <p>Your city. Your voice.<br>Our responsibility.</p>
+            <p class="brand-title">
+                <span class="en">NammaStreet</span>
+                <span class="kn" lang="kn">ನಮ್ಮ ರಸ್ತೆಗಳು</span>
+            </p>
+            <p class="tagline">Government Portal</p>
         </div>
 
-        <p class="menu-heading">ADMINISTRATION</p>
-
-        <nav class="gov-navigation">
-
-            <a href="#overview" class="gov-link active">
-                ▦ Dashboard
-            </a>
-
-            <a href="#complaints" class="gov-link">
-                ▤ All Complaints
-            </a>
-
-            <a href="#wards" class="gov-link">
-                ◫ Ward Management
-            </a>
-
-            <a href="#performance" class="gov-link">
-                ◷ Ward Performance
-            </a>
-
-            <a href="#escalations" class="gov-link">
-                ⚑ Escalations
-            </a>
-
+        <nav class="gov-navigation" aria-label="Sections">
+            <a href="#overview" class="gov-link active">Summary</a>
+            <a href="#wards" class="gov-link">Ward map</a>
+            <a href="#complaints" class="gov-link">All complaints</a>
+            <a href="#performance" class="gov-link">Ward progress</a>
         </nav>
 
-        <div class="gov-sidebar-footer">
-            <strong>GOVERNMENT PORTAL</strong>
-            <p>Central Administration</p>
-            <p>369 Wards</p>
-        </div>
-
-    </aside>
+    </header>
 
 
-    <!-- MAIN DASHBOARD -->
-
+    <!-- MAIN -->
     <main class="gov-main">
-
-        <!-- HEADER -->
 
         <header class="gov-header">
 
             <div>
                 <h1>Government Dashboard</h1>
-                <p>Centralised civic complaint and ward administration</p>
+                <p>See every civic complaint and how each ward is responding.</p>
             </div>
 
-            <div class="gov-profile">
-                <div class="gov-avatar">A</div>
+            <div class="gov-header-tools">
 
-                <div>
-                    <strong>Administrator</strong>
-                    <small>Central Authority</small>
+                <div class="text-size" role="group" aria-label="Text size">
+                    <span>Text size</span>
+                    <button type="button" data-size="100%" aria-label="Normal text" aria-pressed="true">A</button>
+                    <button type="button" data-size="112.5%" aria-label="Large text" aria-pressed="false">A</button>
+                    <button type="button" data-size="125%" aria-label="Extra large text" aria-pressed="false">A</button>
                 </div>
+
+                <div class="gov-profile">
+                    <div class="gov-avatar" aria-hidden="true">A</div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Central Authority</small>
+                    </div>
+                </div>
+
             </div>
 
         </header>
 
 
-        <!-- OVERVIEW -->
-
-        <section id="overview">
+        <!-- SUMMARY -->
+        <section id="overview" aria-labelledby="overview-title">
 
             <div class="gov-section-title">
                 <div>
-                    <h2>Administration Overview</h2>
-                    <p>Monitoring civic issues across all 369 wards</p>
+                    <h2 id="overview-title">Summary</h2>
+                    <p>Complaints from all 369 wards</p>
                 </div>
-
-                <span class="ward-count">369 WARDS</span>
+                <span class="ward-count">369 wards</span>
             </div>
-
-
-            <!-- STATISTICS -->
 
             <div class="gov-stats">
 
                 <div class="gov-stat">
-                    <p>Total Complaints</p>
-                    <h2>12,480</h2>
-                    <small>Across all wards</small>
+                    <p>Total complaints</p>
+                    <h2>0</h2>
+                    <small>From every ward</small>
                 </div>
 
                 <div class="gov-stat">
                     <p>Pending</p>
-                    <h2 class="orange-text">3,240</h2>
-                    <small>Awaiting action</small>
+                    <h2 class="orange-text">0</h2>
+                    <small>Waiting for action</small>
                 </div>
 
                 <div class="gov-stat">
                     <p>Resolved</p>
-                    <h2 class="green-text">8,740</h2>
-                    <small>Marked resolved</small>
-                </div>
-
-                <div class="gov-stat">
-                    <p>Escalated</p>
-                    <h2 class="red-text">500</h2>
-                    <small>Requires intervention</small>
+                    <h2 class="green-text">0</h2>
+                    <small>Fixed and closed</small>
                 </div>
 
             </div>
@@ -131,31 +104,45 @@
         </section>
 
 
-        <!-- WARD MANAGEMENT -->
-
-        <section class="gov-panel" id="wards">
+        <!-- WARD MAP -->
+        <section class="gov-panel" id="wards" aria-labelledby="wards-title">
 
             <div class="gov-panel-heading">
-                <div>
-                    <h2>Ward Management</h2>
-                    <p>Access complaints and performance by ward</p>
-                </div>
+                <h2 id="wards-title">Ward map</h2>
+                <p>Enter a ward number to see where it is and the problems reported inside it.</p>
             </div>
 
-            <div class="ward-controls">
+            <div class="ward-layout">
 
                 <div>
-                    <label for="ward-filter">Select Ward</label>
+                    <form id="ward-form" class="ward-form">
+                        <div>
+                            <label for="ward-number">Ward number</label>
+                            <input type="number" id="ward-number" min="1" max="369" inputmode="numeric" placeholder="1 to 369">
+                        </div>
+                        <button type="submit" class="btn">Show ward</button>
+                        <button type="button" class="btn secondary" id="ward-reset">Clear</button>
+                    </form>
 
-                    <select id="ward-filter">
-                        <option value="all">All 369 Wards</option>
-                    </select>
+                    <p id="ward-message" role="alert"></p>
+
+                    <div id="ward-summary" hidden>
+                        <h3 id="ward-title"></h3>
+                        <p id="ward-counts"></p>
+                    </div>
+                    <ul id="ward-problems" aria-label="Complaints in this ward"></ul>
+
+                    <p class="ward-or">Or choose from the list</p>
+                    <div class="ward-controls">
+                        <label for="ward-filter">Ward</label>
+                        <select id="ward-filter">
+                            <option value="all">All 369 wards</option>
+                        </select>
+                    </div>
+                    <p class="ward-info"><strong>369</strong> wards under administration</p>
                 </div>
 
-                <div class="ward-info">
-                    <strong>369</strong>
-                    <span>Total wards under administration</span>
-                </div>
+                <div id="ward-map" aria-label="Map of the selected ward"></div>
 
             </div>
 
@@ -163,108 +150,49 @@
 
 
         <!-- ALL COMPLAINTS -->
-
-        <section class="gov-panel" id="complaints">
+        <section class="gov-panel" id="complaints" aria-labelledby="complaints-title">
 
             <div class="gov-panel-heading">
-
                 <div>
-                    <h2>All Citizen Complaints</h2>
-                    <p>Complaints received from the citizen platform</p>
+                    <h2 id="complaints-title">All complaints</h2>
+                    <p>Every complaint sent in by citizens.</p>
                 </div>
-
-                <span class="record-count">Central Records</span>
-
+                <span class="record-count">Central records</span>
             </div>
-
 
             <div class="complaint-filters">
 
-                <input
-                    type="text"
-                    id="complaint-search"
-                    placeholder="Search complaint ID or issue..."
-                >
+                <label for="complaint-search" class="sr-only" style="position:absolute;left:-9999px;">Search complaints</label>
+                <input type="text" id="complaint-search" placeholder="Search by complaint number or issue">
 
+                <label for="status-filter" class="sr-only" style="position:absolute;left:-9999px;">Filter by status</label>
                 <select id="status-filter">
-                    <option value="all">All Statuses</option>
+                    <option value="all">All statuses</option>
                     <option value="Pending">Pending</option>
-                    <option value="In Progress">In Progress</option>
-                    <option value="Resolved">Resolved</option>
-                    <option value="Escalated">Escalated</option>
+                    <option value="Pending Resolved">Fixed, waiting for citizen to confirm</option>
+                    <option value="Resolved">Fixed and confirmed</option>
                 </select>
 
             </div>
 
-
             <div class="gov-table-wrapper">
 
                 <table class="gov-table">
-
                     <thead>
                         <tr>
-                            <th>Complaint ID</th>
-                            <th>Issue</th>
-                            <th>Ward</th>
-                            <th>Category</th>
-                            <th>Status</th>
-                            <th>Priority</th>
+                            <th scope="col">Complaint no.</th>
+                            <th scope="col">Issue</th>
+                            <th scope="col">Ward</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Department</th>
                         </tr>
                     </thead>
-
-                    <tbody id="complaint-table">
-
-                        <tr data-ward="Ward 01" data-status="Pending">
-                            <td>#NS1001</td>
-                            <td>Road damage</td>
-                            <td>Ward 01</td>
-                            <td>Roads</td>
-                            <td><span class="gov-status pending">Pending</span></td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-ward="Ward 02" data-status="In Progress">
-                            <td>#NS1002</td>
-                            <td>Garbage overflow</td>
-                            <td>Ward 02</td>
-                            <td>Sanitation</td>
-                            <td><span class="gov-status progress">In Progress</span></td>
-                            <td>Medium</td>
-                        </tr>
-
-                        <tr data-ward="Ward 03" data-status="Resolved">
-                            <td>#NS1003</td>
-                            <td>Streetlight failure</td>
-                            <td>Ward 03</td>
-                            <td>Electricity</td>
-                            <td><span class="gov-status resolved">Resolved</span></td>
-                            <td>Low</td>
-                        </tr>
-
-                        <tr data-ward="Ward 01" data-status="Escalated">
-                            <td>#NS1004</td>
-                            <td>Water leakage</td>
-                            <td>Ward 01</td>
-                            <td>Water Supply</td>
-                            <td><span class="gov-status escalated">Escalated</span></td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-ward="Ward 04" data-status="Pending">
-                            <td>#NS1005</td>
-                            <td>Drainage blockage</td>
-                            <td>Ward 04</td>
-                            <td>Drainage</td>
-                            <td><span class="gov-status pending">Pending</span></td>
-                            <td>High</td>
-                        </tr>
-
-                    </tbody>
-
+                    <tbody id="complaint-table"></tbody>
                 </table>
 
                 <p id="empty-message" class="empty-message" hidden>
-                    No matching complaints found.
+                    No complaints match. Clear the search or choose a different status.
                 </p>
 
             </div>
@@ -273,75 +201,53 @@
 
 
         <!-- WARD PERFORMANCE -->
-
-        <section class="gov-panel" id="performance">
+        <section class="gov-panel" id="performance" aria-labelledby="performance-title">
 
             <div class="gov-panel-heading">
                 <div>
-                    <h2>Ward Performance</h2>
-                    <p>Sample ward-level resolution overview</p>
+                    <h2 id="performance-title">Ward progress</h2>
+                    <p>How many complaints each ward has resolved.</p>
                 </div>
             </div>
 
-            <div class="performance-grid">
-
-                <div class="performance-item">
-                    <span>Ward 01</span>
-                    <strong>82%</strong>
-                    <div class="performance-bar">
-                        <div style="width:82%"></div>
-                    </div>
-                </div>
-
-                <div class="performance-item">
-                    <span>Ward 02</span>
-                    <strong>65%</strong>
-                    <div class="performance-bar">
-                        <div style="width:65%"></div>
-                    </div>
-                </div>
-
-                <div class="performance-item">
-                    <span>Ward 03</span>
-                    <strong>91%</strong>
-                    <div class="performance-bar">
-                        <div style="width:91%"></div>
-                    </div>
-                </div>
-
-            </div>
+            <div class="performance-grid"></div>
 
         </section>
-
-
-        <!-- ESCALATIONS -->
-
-        <section class="gov-panel" id="escalations">
-
-            <h2>Escalation Management</h2>
-
-            <p>
-                Monitor complaints that require intervention
-                from higher municipal authorities.
-            </p>
-
-            <div class="escalation-summary">
-                <h2>500</h2>
-                <span>Sample escalated complaints across all wards</span>
-            </div>
-
-        </section>
-
 
         <footer class="gov-footer">
-            NammaStreet © 2026 | Government Administration Portal
+            NammaStreet © 2026 | Government Administration Portal | Central Administration, 369 wards
         </footer>
 
     </main>
 
 </div>
 
+<div id="img-modal" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:9999;justify-content:center;align-items:center;cursor:zoom-out;">
+    <img id="img-modal-src" src="" alt="Complaint photo" style="max-width:90vw;max-height:90vh;border-radius:8px;">
+</div>
+
+<script>
+/* Text size choice: remembered on this device */
+(function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.text-size button');
+    function apply(size) {
+        root.style.fontSize = size;
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.size === size ? 'true' : 'false'); });
+    }
+    try { var saved = localStorage.getItem('ns-text-size'); if (saved) apply(saved); } catch (e) {}
+    buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+            apply(b.dataset.size);
+            try { localStorage.setItem('ns-text-size', b.dataset.size); } catch (e) {}
+        });
+    });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="wards-data.js"></script>
 <script src="script.js"></script>
+<script src="map.js"></script>
 
 </body>
 </html>
