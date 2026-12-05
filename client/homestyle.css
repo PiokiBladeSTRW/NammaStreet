@@ -175,3 +175,98 @@ p {
     border-radius: 10px;
     z-index: 1;
 }
+/* =================================
+   13. MAIN HOMEPAGE LAYOUT
+================================= */
+
+.main-content {
+    display: flex;
+    align-items: stretch;
+    gap: 25px;
+    padding: 25px 50px;
+}
+
+
+/* =================================
+   14. MAP SECTION
+================================= */
+
+.map-section {
+    width: 60%;
+    background: var(--white);
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+#map {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #E8EEE9;
+}
+
+.map-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--muted);
+}
+
+.map-placeholder span {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.map-placeholder h3 {
+    color: var(--dark-green);
+    margin-bottom: 8px;
+}
+
+
+/* =================================
+   15. RIGHT SECTION
+================================= */
+
+.right-section {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* =================================
+   16. WELCOME CARD
+================================= */
+
+.welcome-card {
+    background: var(--dark-green);
+    color: var(--white);
+    padding: 28px;
+    border-radius: 16px;
+}
+
+.small-heading {
+    color: #B8DCCB;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.welcome-card h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.welcome-card p:last-child {
+    color: #D8E8DF;
+    line-height: 1.6;
+}
+
+
