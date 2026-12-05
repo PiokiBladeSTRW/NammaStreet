@@ -1,40 +1,42 @@
 import sqlite3
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent.parent
-DB_DIR = BASE_DIR / "database"
-DB_NAME = DB_DIR / "issues.db"
+class db_handler:
+    def __init__(self):
+        self.BASE_DIR = Path(__file__).parent.parent
+        self.DB_DIR = self.BASE_DIR / "database"
+        self.DB_NAME = self.DB_DIR / "issues.db"
 
-# DB : ID {auto increment} | Title | Desc | Category | Lat | Lng | Ward | Corp | Dept | Image URL | Status | Time Raised | Time Pended Resolve | Time Resolved |
-def setup_database():
-    DB_DIR.mkdir(parents=True, exist_ok=True)
+    # DB : ID {auto increment} | Title | Desc | Category | Lat | Lng | Ward | Corp | Dept | Image URL | Status | Time Raised | Time Pended Resolve | Time Resolved |
+    def setup_database(self):
+        self.DB_DIR.mkdir(parents=True, exist_ok=True)
 
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
+        conn = sqlite3.connect(self.DB_NAME)
+        cursor = conn.cursor()
 
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS issues (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT NOT NULL,
-            desc TEXT,
-            category TEXT NOT NULL,
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS issues (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                desc TEXT,
+                category TEXT NOT NULL,
 
-            lat REAL NOT NULL,
-            lng REAL NOT NULL,
-            ward INTEGER NOT NULL,
-            corp TEXT NOT NULL,
-            dept TEXT,
+                lat REAL NOT NULL,
+                lng REAL NOT NULL,
+                ward INTEGER NOT NULL,
+                corp TEXT NOT NULL,
+                dept TEXT,
 
-            image_url TEXT NOT NULL,
-            status TEXT NOT NULL,
+                image_url TEXT NOT NULL,
+                status TEXT NOT NULL,
 
-            time_raised INT NOT NULL,
-            time_pended_resolved INT,
-            time_resolved INT
-        )
-    """)
+                time_raised INT NOT NULL,
+                time_pended_resolved INT,
+                time_resolved INT
+            )
+        """)
 
-    conn.commit()
-    conn.close()
+        conn.commit()
+        conn.close()
 
-    print("Table Created Successfully")
+        print("Table Created Successfully")
