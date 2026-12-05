@@ -1,5 +1,8 @@
 from PIL import Image, ExifTags
-import datetime, math
+from pathlib import Path
+import datetime, math, json
+from shapely.geometry import shape, Point
+
 
 def haversine_distance(lat1: float, lat2:float, lng1: float, lng2:float):
     R = 6371000
@@ -77,10 +80,23 @@ class ImageVerifier:
 
 class WardHandler:
     def __init__(self):
-        pass
+        self.DATA_DIR = Path(__file__).parent.parent.parent / "data/bengaluru_wards.geojson"
+        self.WARDS = []
+
+        with open(self.DATA_DIR, encoding="utf-8") as f:
+            WARDS = [(shape(ft["geometry"]), ft["properties"])
+                    for ft in json.load(f)["features"]]
 
     def obtain_ward(self, lat, lng):
         return 10
 
-    def obtain_corp(self, ward):
-        return "BMNC"
+    def find_ward(self,lat, lon):
+        point = Point(lon, lat)
+        for polygon, props in self.WARDS:
+            if polygon.intersects(point):
+                return {
+                    "ward_id": props["ward_id"],
+                    "ward": props["ward_name"],
+                    "corporation": props["Corporation"],
+                }
+        return None   

@@ -23,8 +23,8 @@ class IssueManager():
 
         file_name = self.image_handle(image_file, lat, lng)
 
-        ward = wardHandler.obtain_ward(lat, lng)
-        corp = wardHandler.obtain_corp(ward)
+        ward= wardHandler.obtain_ward(lat, lng)
+        corp ="none"
         dept = self.category_to_dept.get(category, "Other")
         image_url = f"/uploads/{file_name}"
 
