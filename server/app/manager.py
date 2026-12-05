@@ -40,6 +40,12 @@ class IssueManager():
         result = self.db.get_issues(ward, category, status, corp, sort)
 
         return result
+
+    def update_status(self, issue_id: int, status: str):
+        self.db.update_status(issue_id, status)
+
+    def get_ward_scores(self):
+        return self.db.get_ward_scores() 
         
 
     def image_handle(self, image_file, lat:float, lng:float):
