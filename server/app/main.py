@@ -1,7 +1,8 @@
 # Main.py
 from fastapi import FastAPI, Form, File, UploadFile
 from pathlib import Path
-import uuid, shutil
+from PIL import Image
+import uuid
 import server.app.logic as logic
 
 app = FastAPI()
@@ -22,12 +23,12 @@ def raise_issue(
     if( not imgVerify.is_valid_image(image.file, lat, lng)):
         return -1
     
-    file_name = uuid.uuid4()
+    file_name = f"{uuid.uuid4().hex}.jpg"
     file_dest = UPLOAD_DIR / file_name
 
     image.file.seek(0)
-    with file_dest.open("wb") as file_handler:
-        shutil.copyfileobj(image.file, file_handler)
+    with Image.open(image.file) as img:
+        img.convert("RGB").save(file_dest, format = "JPEG", quality=85)
 
 
 @app.get("/api/issues")
