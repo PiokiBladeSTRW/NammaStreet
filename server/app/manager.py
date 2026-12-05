@@ -17,6 +17,8 @@ class IssueManager():
         self.BASE_DIR = Path(__file__).parent.parent.parent
         self.UPLOAD_DIR = self.BASE_DIR / "uploads"
 
+        self.UPLOAD_DIR.mkdir(parents= True, exist_ok=True)
+
         self.category_to_dept ={
             "Roads": "Roads"
         }
@@ -43,7 +45,7 @@ class IssueManager():
     def image_handle(self, image_file, lat:float, lng:float):
         # Image Verification and Storage
         if( not self.imgVerify.is_valid_image(image_file, lat, lng)):
-            raise BaseException
+            raise ValueError("Image Failed EXIF Verification")
     
         file_name = f"{uuid.uuid4().hex}.jpg"
         file_dest = self.UPLOAD_DIR / file_name
