@@ -21,8 +21,8 @@ function populateWardDropdown() {
 
 function updateStats() {
   const stats = document.querySelectorAll(".gov-stat h2");
-  const pending = allIssues.filter(i => i.status === "Pending").length;
-  const resolved = allIssues.filter(i => i.status === "Resolved").length;
+  const pending = allIssues.filter(i => i.status === "Pending" || i.status === "Disputed").length;
+  const resolved = allIssues.filter(i => i.status === "Resolved" || i.status === "Pending Resolved").length;
   if (stats.length >= 3) {
     stats[0].textContent = allIssues.length;
     stats[1].textContent = pending;
@@ -59,11 +59,13 @@ function renderTable() {
       <td>Ward ${i.ward}</td>
       <td>${i.category}</td>
       <td>
-        <select onchange="updateStatus(${i.id}, this.value)">
-          ${["Pending", "In Progress", "Resolved"].map(s =>
-            `<option value="${s}" ${i.status === s ? "selected" : ""}>${s}</option>`
-          ).join("")}
-        </select>
+        ${i.status === "Resolved"
+          ? `<span class="gov-status resolved">Verified Resolved</span>`
+          : `<select onchange="updateStatus(${i.id}, this.value)">
+               <option value="Pending" ${i.status === "Pending" || i.status === "Disputed" ? "selected" : ""}>Pending</option>
+               <option value="Pending Resolved" ${i.status === "Pending Resolved" ? "selected" : ""}>Resolved (Awaiting Check)</option>
+             </select>`
+        }
       </td>
       <td>${i.dept || "General"}</td>
     </tr>

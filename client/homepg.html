@@ -274,12 +274,21 @@ async function submitReport(){
       }
     }
 
-    /* ==========================================
+   /* ==========================================
        3. MAP
     ========================================== */
     const STATUS_COLORS = {
-      Pending: "#D64545", "In Progress": "#E8A100",
-      Resolved: "#2E8B57", Escalated: "#7A1020"
+      Pending: "#D64545",
+      "Pending Resolved": "#E8A100",
+      Resolved: "#2E8B57",
+      Disputed: "#7A1020"
+    };
+
+    const STATUS_LABELS = {
+      Pending: "Open",
+      "Pending Resolved": "Fixed? Needs your check",
+      Resolved: "Verified fixed",
+      Disputed: "Disputed (still broken)"
     };
 
     const cityMap = L.map("map").setView([12.9716, 77.5946], 12);
@@ -290,17 +299,33 @@ async function submitReport(){
 
     let pinLayer = L.layerGroup().addTo(cityMap);
 
+    async function verifyIssue(id, newStatus) {
+      await fetch(`${API}/api/issues/${id}/status?status=${encodeURIComponent(newStatus)}`, {
+        method: "PATCH"
+      });
+      toast(newStatus === "Resolved" ? "Marked as Verified Fixed!" : "Disputed — sent back to authority.");
+      loadIssues();
+    }
+
     function addPin(i){
       const color = STATUS_COLORS[i.status] || "#D64545";
+      const label = STATUS_LABELS[i.status] || i.status;
       const pin = L.circleMarker([i.lat, i.lng], {
         radius: 10, color: "#ffffff", weight: 2,
         fillColor: color, fillOpacity: 0.95
       }).addTo(pinLayer);
 
       const imgHtml = i.image_url ? `<br><img src="${API}${i.image_url}" style="width:160px;border-radius:6px;margin-top:6px;">` : "";
+      const verifyHtml = i.status === "Pending Resolved"
+        ? `<div style="margin-top:8px;display:flex;gap:6px;">
+             <button onclick="verifyIssue(${i.id}, 'Resolved')" style="background:#2E8B57;color:#fff;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;">✓ Confirm Fixed</button>
+             <button onclick="verifyIssue(${i.id}, 'Disputed')" style="background:#7A1020;color:#fff;border:none;padding:4px 8px;border-radius:4px;cursor:pointer;">✕ Still Broken</button>
+           </div>`
+        : "";
+
       pin.bindPopup(
         `<b>${i.title}</b><br>${i.category} • Ward ${i.ward}<br>` +
-        `<span style="color:${color};font-weight:bold">${i.status}</span>${imgHtml}`
+        `<span style="color:${color};font-weight:bold">${label}</span>${imgHtml}${verifyHtml}`
       );
     }
 

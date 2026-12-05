@@ -1,0 +1,1424 @@
+
+=== client/WardScore.html ===
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WardScore | NammaStreet</title>
+
+    <link rel="stylesheet" href="Wardscorestyle.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <div class="brand">
+            <h1>NammaStreet</h1>
+            <p>Your city. Your voice. Our responsibility.</p>
+        </div>
+
+        <nav class="nav-links">
+            <a href="homepg.html">Home</a>
+            <a href="WardScore.html" class="active">Ward Scores</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page-container">
+
+        <section class="page-heading">
+
+            <span class="eyebrow">CITIZEN APPROVAL DASHBOARD</span>
+
+            <h2>Know Your Ward.</h2>
+
+            <p>
+                Every rating is decided by the people who actually live there—driven by
+                complaint raiser confirmations and local resident approval votes.
+            </p>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <span>Total Wards</span>
+                <h3>369</h3>
+                <p>Across Bengaluru GBA</p>
+            </div>
+
+            <div class="stat-card">
+                <span>City Approval Rating</span>
+                <h3 id="avg-approval">--%</h3>
+                <p>Based on raiser &amp; local votes</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Citizen-Verified Fixes</span>
+                <h3 id="verified-fixes">--</h3>
+                <p>Approved by residents</p>
+            </div>
+
+        </section>
+
+
+        <!-- WARD APPROVAL SECTION -->
+        <section class="ward-section">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="eyebrow">LOCALITY RATINGS</span>
+                    <h2>Explore Ward Approval Ratings</h2>
+                </div>
+
+                <select id="wardFilter">
+                    <option value="all">All Wards</option>
+                    <option value="high">High Approval (75%+)</option>
+                    <option value="medium">Moderate (45%–74%)</option>
+                    <option value="low">Low Approval (&lt;45%)</option>
+                </select>
+
+            </div>
+
+
+            <!-- WARD CARDS -->
+            <div class="ward-grid" id="ward-grid">
+
+                <div class="ward-card" data-category="high">
+
+                    <div class="ward-top">
+                        <span class="ward-number">WARD 01</span>
+                        <span class="status high">High Approval</span>
+                    </div>
+
+                    <h3>Ward Name</h3>
+
+                    <div class="score">
+                        <span>Overall Approval</span>
+                        <strong>--%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill high-fill" style="width: 0%"></div>
+                    </div>
+
+                    <div class="approval-breakdown">
+                        <div class="metric-box">
+                            <span>Raiser Approval</span>
+                            <strong>--%</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>Local Votes</span>
+                            <strong>--%</strong>
+                        </div>
+                    </div>
+
+                    <p class="ward-description">
+                        Based on -- resident reviews in this locality.
+                    </p>
+
+                </div>
+
+
+                <div class="ward-card" data-category="medium">
+
+                    <div class="ward-top">
+                        <span class="ward-number">WARD 02</span>
+                        <span class="status medium">Moderate</span>
+                    </div>
+
+                    <h3>Ward Name</h3>
+
+                    <div class="score">
+                        <span>Overall Approval</span>
+                        <strong>--%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill medium-fill" style="width: 0%"></div>
+                    </div>
+
+                    <div class="approval-breakdown">
+                        <div class="metric-box">
+                            <span>Raiser Approval</span>
+                            <strong>--%</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>Local Votes</span>
+                            <strong>--%</strong>
+                        </div>
+                    </div>
+
+                    <p class="ward-description">
+                        Based on -- resident reviews in this locality.
+                    </p>
+
+                </div>
+
+
+                <div class="ward-card" data-category="low">
+
+                    <div class="ward-top">
+                        <span class="ward-number">WARD 03</span>
+                        <span class="status low">Low Approval</span>
+                    </div>
+
+                    <h3>Ward Name</h3>
+
+                    <div class="score">
+                        <span>Overall Approval</span>
+                        <strong>--%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill low-fill" style="width: 0%"></div>
+                    </div>
+
+                    <div class="approval-breakdown">
+                        <div class="metric-box">
+                            <span>Raiser Approval</span>
+                            <strong>--%</strong>
+                        </div>
+                        <div class="metric-box">
+                            <span>Local Votes</span>
+                            <strong>--%</strong>
+                        </div>
+                    </div>
+
+                    <p class="ward-description">
+                        Based on -- resident reviews in this locality.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>NammaStreet</h3>
+        <p>Your city. Your voice. Our responsibility.</p>
+    </footer>
+
+    <script>
+        const API = "http://127.0.0.1:8000";
+
+        async function loadWardScores() {
+            const res = await fetch(`${API}/api/wards/scores`);
+            const wards = await res.json();
+            const grid = document.getElementById("ward-grid");
+
+            let totalIssues = 0, totalResolved = 0;
+            grid.innerHTML = wards.map(w => {
+                totalIssues += w.total;
+                totalResolved += w.resolved;
+                const cat = w.score >= 75 ? "high" : w.score >= 45 ? "medium" : "low";
+                const label = cat === "high" ? "High Approval" : cat === "medium" ? "Moderate" : "Low Approval";
+                return `
+                  <div class="ward-card" data-category="${cat}">
+                    <div class="ward-top">
+                      <span class="ward-number">WARD ${String(w.ward).padStart(2, "0")}</span>
+                      <span class="status ${cat}">${label}</span>
+                    </div>
+                    <h3>Ward ${w.ward} (${w.corp})</h3>
+                    <div class="score"><span>Resolution Rate</span><strong>${w.score}%</strong></div>
+                    <div class="progress-track">
+                      <div class="progress-fill ${cat}-fill" style="width: ${w.score}%"></div>
+                    </div>
+                    <p class="ward-description">${w.resolved} of ${w.total} reported issues resolved.</p>
+                  </div>`;
+            }).join("");
+
+            const avg = totalIssues ? Math.round((totalResolved / totalIssues) * 100) : 0;
+            document.getElementById("avg-approval").textContent = `${avg}%`;
+            document.getElementById("verified-fixes").textContent = totalResolved;
+        }
+
+        document.getElementById("wardFilter").addEventListener("change", function () {
+            const selected = this.value;
+            document.querySelectorAll(".ward-card").forEach(card => {
+                card.style.display = (selected === "all" || card.dataset.category === selected) ? "block" : "none";
+            });
+        });
+
+        loadWardScores();
+    </script>
+
+</body>
+</html>
+=== client/homepg.html ===
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NammaStreet | Your City. Your Voice.</title>
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Main CSS (must be in the same folder as this file) -->
+    <link rel="stylesheet" href="homestyle.css">
+</head>
+
+<body>
+
+    <div class="website-container">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+            <div class="brand">
+                <h1>NammaStreet</h1>
+                <p>Your city. Your voice. Our responsibility.</p>
+            </div>
+            <nav class="nav-links">
+                <a href="homepg.html" class="active">Home</a>
+                <a href="WardScore.html">Ward Scores</a>
+            </nav>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- LEFT: MAP -->
+            <section class="map-section">
+                <div class="map-heading">
+                    <h2>Explore Your Neighbourhood</h2>
+                    <p>Tap a pin to see details. Tap anywhere else on the map to report an issue there.</p>
+                </div>
+
+                <div id="map"></div>
+
+                <div class="map-legend">
+                    <span><i style="background:#D64545"></i>Open</span>
+                    <span><i style="background:#E8A100"></i>Fixed? Needs your check</span>
+                    <span><i style="background:#2E8B57"></i>Verified fixed</span>
+                    <span><i style="background:#7A1020"></i>Disputed</span>
+                </div>
+            </section>
+
+            <!-- RIGHT: INFO -->
+            <section class="right-section">
+
+                <div class="welcome-card">
+                    <p class="small-heading">WELCOME TO NAMMASTREET</p>
+                    <h2>Your city deserves better.</h2>
+                    <p>Discover local issues, raise your voice and help make your neighbourhood better.</p>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">+</div>
+                    <h2>Something needs fixing?</h2>
+                    <p>Report civic issues in your neighbourhood and help bring attention to them.</p>
+                    <button class="report-button" onclick="openReport()">Report an Issue</button>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+
+    <!-- =================================
+         REPORT POPUP (3 steps)
+    ================================== -->
+    <div class="popup-overlay" id="reportPopup">
+        <div class="complaint-popup">
+
+            <div class="popup-header">
+                <div>
+                    <p class="small-heading">NAMMASTREET</p>
+                    <h2 id="popupTitle">What's the problem?</h2>
+                    <p id="popupSub">Choose a category</p>
+                </div>
+                <button class="close-popup" onclick="closeReport()">&times;</button>
+            </div>
+
+            <!-- Step 1: categories -->
+            <div id="step1">
+                <div class="category-grid" id="categoryGrid"></div>
+            </div>
+
+            <!-- Step 2: sub-categories -->
+            <div id="step2" style="display:none">
+                <button class="back-btn" onclick="goStep(1)">← Back</button>
+                <div id="subList"></div>
+            </div>
+
+            <!-- Step 3: details -->
+            <div id="step3" style="display:none">
+                <button class="back-btn" onclick="goStep(2)">← Back</button>
+                <div class="selected-box" id="selectedBox"></div>
+
+                <div class="form-group">
+                    <label>Issue Location</label>
+                    <button type="button" class="location-button" onclick="getLocation()">📍 Use My Current Location</button>
+                    <button type="button" class="manual-location" onclick="pickOnMap()">Select Location on Map</button>
+                    <p id="locText" class="hint-text">No location chosen yet</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Issue Photo</label>
+                    <div class="upload-box">
+                        <span>📸</span>
+                        <p>Choose a clear photograph of the issue</p>
+                        <input type="file" id="photoInput" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Describe the Issue (optional)</label>
+                    <textarea id="descInput" rows="3" placeholder="Near the temple, about 2 ft wide"></textarea>
+                </div>
+
+                <button type="button" class="submit-report" onclick="submitReport()">Submit Complaint →</button>
+                <p class="privacy-note">Your report helps make civic services more accountable.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+
+    <!-- Leaflet library (must come BEFORE our script) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+    /* ==========================================
+       1. CATEGORIES (from the Municipal Grievance Taxonomy PDF)
+    ========================================== */
+    const TAXONOMY = {
+      "Roads & Footpaths": {icon:"🛣️", route:"GBA City Corp – Roads & Infra", subs:[
+        "Potholes / damaged road surface","Road dug up and left unrestored",
+        "Broken, uneven, or missing footpath slabs","Footpath encroachment",
+        "Unscientific or damaged speed breakers","Missing road signage or faded crossings"]},
+      "Solid Waste & Sanitation": {icon:"🗑️", route:"GBA City Corp – Solid Waste Mgmt", subs:[
+        "Garbage blackspot / illegal dumping","Door-to-door collection not happening",
+        "Overflowing public dustbins","C&D debris dumped on road","Dead animal removal",
+        "Open burning of garbage","Unclean or locked public toilets"]},
+      "Water Supply": {icon:"🚰", route:"BWSSB", subs:[
+        "Burst or leaking drinking water pipe","No water supply / irregular supply",
+        "Contaminated, muddy, or foul-smelling water","Low water pressure"]},
+      "Drainage & Sewage": {icon:"💧", route:"BWSSB (Sewage) / GBA Corp (Stormwater)", subs:[
+        "Overflowing manhole / sewage leak","Missing or broken manhole cover",
+        "Blocked stormwater drain","Waterlogging / street flooding"]},
+      "Streetlights & Electrical": {icon:"💡", route:"GBA City Corp / BESCOM", subs:[
+        "Streetlight not working / dark stretch","Streetlight glowing during daytime",
+        "Leaning, damaged, or exposed electrical pole","Low-hanging, snapped, or sparking wires",
+        "Open or sparking transformer box"]},
+      "Parks, Trees & Public Spaces": {icon:"🌳", route:"GBA City Corp – Horticulture / Forestry", subs:[
+        "Fallen tree or branch blocking road/footpath","Dead or dangerously leaning tree",
+        "Illegal tree cutting","Poorly maintained park / broken equipment","Lake pollution or encroachment"]},
+      "Public Health & Animals": {icon:"🐕", route:"GBA City Corp – Health / Animal Husbandry", subs:[
+        "Mosquito breeding / fogging requested","Stray dog menace / aggressive pack",
+        "Stray cattle blocking traffic","Unhygienic food stall / commercial waste"]},
+      "Buildings & Urban Violations": {icon:"🏗️", route:"GBA City Corp – Town Planning / Revenue", subs:[
+        "Unauthorized construction / setback violation","Illegal hoardings, flexes, or banners",
+        "Noise pollution from construction or commercial sites","Vacant plot overgrown with weeds and garbage"]},
+      "Other / Custom": {icon:"📝", route:"GBA City Corp – General Ward Triage", subs:[
+        "Other street-level issue"]}
+    };
+
+    const API = "http://127.0.0.1:8000";
+
+    let chosenCat = "", chosenSub = "", chosenLoc = null, pickingMode = false;
+    const $ = id => document.getElementById(id);
+
+    function toast(msg){
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => t.classList.remove("show"), 3500);
+    }
+
+    /* ==========================================
+       2. POPUP STEPS
+    ========================================== */
+    function openReport(){
+      $("reportPopup").style.display = "flex";
+      goStep(1);
+    }
+    function closeReport(){ $("reportPopup").style.display = "none"; }
+
+    function goStep(n){
+      [1,2,3].forEach(i => $("step"+i).style.display = (i===n) ? "block" : "none");
+      const titles = {
+        1:["What's the problem?","Choose a category"],
+        2:[chosenCat,"Now pick what best describes it"],
+        3:["Add details","Almost done"]
+      };
+      $("popupTitle").textContent = titles[n][0];
+      $("popupSub").textContent = titles[n][1];
+      if(n === 3) showLocText();
+    }
+
+    // Step 1: category cards
+     $("categoryGrid").innerHTML = Object.keys(TAXONOMY).map(name =>
+  `<button class="cat-card" onclick="pickCategory('${name.replace(/'/g,"\\'")}')">${name}</button>`).join("");
+
+    // Step 2: sub-categories
+    function pickCategory(name){
+      chosenCat = name;
+      $("subList").innerHTML = TAXONOMY[name].subs.map((s,i) =>
+        `<button class="sub-item" onclick="pickSub(${i})">${s}</button>`).join("");
+      goStep(2);
+    }
+
+    // Step 3: details + routing
+    function pickSub(i){
+      chosenSub = TAXONOMY[chosenCat].subs[i];
+      $("selectedBox").innerHTML =
+        `<b>${chosenCat}</b><br>${chosenSub}<small>Goes to: ${TAXONOMY[chosenCat].route}</small>`;
+      goStep(3);
+    }
+
+    function showLocText(){
+      $("locText").textContent = chosenLoc
+        ? "Location set ✓ (" + chosenLoc.lat.toFixed(4) + ", " + chosenLoc.lng.toFixed(4) + ")"
+        : "No location chosen yet";
+    }
+
+    function getLocation(){
+      if(!navigator.geolocation) return toast("Your browser can't share location.");
+      navigator.geolocation.getCurrentPosition(p => {
+        chosenLoc = {lat:p.coords.latitude, lng:p.coords.longitude};
+        cityMap.setView([chosenLoc.lat, chosenLoc.lng], 16);
+        showLocText();
+      }, () => toast("Location is blocked. Allow it in your browser, or pick on the map."));
+    }
+
+    // "Select Location on Map": hide popup, wait for one tap on the map
+    function pickOnMap(){
+      pickingMode = true;
+      closeReport();
+      document.getElementById("map").scrollIntoView({behavior:"smooth", block:"center"});
+      toast("Tap the map where the problem is.");
+    }
+
+async function submitReport(){
+      if(!chosenLoc) return toast("Please add the location first.");
+      if(!$("photoInput").files[0]) return toast("Please upload a photo of the issue.");
+
+      const fd = new FormData();
+      fd.append("title", chosenSub);
+      fd.append("category", chosenCat);
+      fd.append("desc", $("descInput").value);
+      fd.append("lat", chosenLoc.lat);
+      fd.append("lng", chosenLoc.lng);
+      fd.append("image", $("photoInput").files[0]);
+
+      try {
+        const res = await fetch(`${API}/api/issues`, { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) return toast((data.detail || "Verification failed"));
+
+        chosenLoc = null; $("descInput").value = ""; $("photoInput").value = "";
+        closeReport();
+        toast("Report verified & submitted!");
+        loadIssues();
+      } catch {
+        toast("Cannot reach backend server.");
+      }
+    }
+
+    /* ==========================================
+       3. MAP
+    ========================================== */
+    const STATUS_COLORS = {
+      Pending: "#D64545", "In Progress": "#E8A100",
+      Resolved: "#2E8B57", Escalated: "#7A1020"
+    };
+
+    const cityMap = L.map("map").setView([12.9716, 77.5946], 12);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "© OpenStreetMap contributors",
+      maxZoom: 19
+    }).addTo(cityMap);
+
+    let pinLayer = L.layerGroup().addTo(cityMap);
+
+    function addPin(i){
+      const color = STATUS_COLORS[i.status] || "#D64545";
+      const pin = L.circleMarker([i.lat, i.lng], {
+        radius: 10, color: "#ffffff", weight: 2,
+        fillColor: color, fillOpacity: 0.95
+      }).addTo(pinLayer);
+
+      const imgHtml = i.image_url ? `<br><img src="${API}${i.image_url}" style="width:160px;border-radius:6px;margin-top:6px;">` : "";
+      pin.bindPopup(
+        `<b>${i.title}</b><br>${i.category} • Ward ${i.ward}<br>` +
+        `<span style="color:${color};font-weight:bold">${i.status}</span>${imgHtml}`
+      );
+    }
+
+    async function loadIssues() {
+      pinLayer.clearLayers();
+      const res = await fetch(`${API}/api/issues`);
+      const list = await res.json();
+      list.forEach(addPin);
+    }
+    loadIssues();
+
+    // Tap an empty spot on the map
+    let tempMarker = null;
+    cityMap.on("click", e => {
+      const lat = e.latlng.lat, lng = e.latlng.lng;
+
+      if(pickingMode){                      // came from "Select Location on Map"
+        pickingMode = false;
+        chosenLoc = {lat, lng};
+        $("reportPopup").style.display = "flex";
+        goStep(3);
+        return;
+      }
+
+      if(tempMarker) cityMap.removeLayer(tempMarker);
+      tempMarker = L.marker([lat, lng]).addTo(cityMap)
+        .bindPopup(
+          "<b>Report a problem here?</b><br>" +
+          "<button class='popup-report-btn' onclick='reportHere(" + lat + "," + lng + ")'>Report an issue here</button>"
+        ).openPopup();
+    });
+
+    function reportHere(lat, lng){
+      chosenLoc = {lat, lng};
+      if(tempMarker){ cityMap.removeLayer(tempMarker); tempMarker = null; }
+      openReport();
+    }
+    </script>
+
+</body>
+</html>
+=== gov/index.html ===
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NammaStreet | Government Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="official-body">
+
+<div class="gov-dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="gov-sidebar">
+
+        <div class="gov-brand">
+            <h2>NammaStreet</h2>
+            <p>Your city. Your voice.<br>Our responsibility.</p>
+        </div>
+
+        <p class="menu-heading">ADMINISTRATION</p>
+
+        <nav class="gov-navigation">
+
+            <a href="#overview" class="gov-link active">
+                ▦ Dashboard
+            </a>
+
+            <a href="#wards" class="gov-link">
+                ◫ Ward Selection
+            </a>
+
+            <a href="#complaints" class="gov-link">
+                ▤ All Complaints
+            </a>
+
+            <a href="#performance" class="gov-link">
+                ◷ Ward Performance
+            </a>
+
+        </nav>
+
+        <div class="gov-sidebar-footer">
+            <strong>GOVERNMENT PORTAL</strong>
+            <p>Central Administration</p>
+            <p>369 Wards</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="gov-main">
+
+        <!-- HEADER -->
+
+        <header class="gov-header">
+
+            <div>
+                <h1>Government Dashboard</h1>
+                <p>Centralised civic complaint and ward administration</p>
+            </div>
+
+            <div class="gov-profile">
+                <div class="gov-avatar">A</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Central Authority</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+
+        <section id="overview">
+
+            <div class="gov-section-title">
+                <div>
+                    <h2>Administration Overview</h2>
+                    <p>Monitoring civic issues across all 369 wards</p>
+                </div>
+
+                <span class="ward-count">369 WARDS</span>
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="gov-stats">
+
+                <div class="gov-stat">
+                    <p>Total Complaints</p>
+                    <h2>12,480</h2>
+                    <small>Across all wards</small>
+                </div>
+
+                <div class="gov-stat">
+                    <p>Pending</p>
+                    <h2 class="orange-text">3,240</h2>
+                    <small>Awaiting action</small>
+                </div>
+
+                <div class="gov-stat">
+                    <p>Resolved</p>
+                    <h2 class="green-text">8,740</h2>
+                    <small>Marked resolved</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WARD MANAGEMENT -->
+
+        <section class="gov-panel" id="wards">
+
+            <div class="gov-panel-heading">
+                <div>
+                    <h2>Ward Management</h2>
+                    <p>Access complaints and performance by ward</p>
+                </div>
+            </div>
+
+            <div class="ward-controls">
+
+                <div>
+                    <label for="ward-filter">Select Ward</label>
+
+                    <select id="ward-filter">
+                        <option value="all">All 369 Wards</option>
+                    </select>
+                </div>
+
+                <div class="ward-info">
+                    <strong>369</strong>
+                    <span>Total wards under administration</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALL COMPLAINTS -->
+
+        <section class="gov-panel" id="complaints">
+
+            <div class="gov-panel-heading">
+
+                <div>
+                    <h2>All Citizen Complaints</h2>
+                    <p>Complaints received from the citizen platform</p>
+                </div>
+
+                <span class="record-count">Central Records</span>
+
+            </div>
+
+
+            <div class="complaint-filters">
+
+                <input
+                    type="text"
+                    id="complaint-search"
+                    placeholder="Search complaint ID or issue..."
+                >
+
+                <select id="status-filter">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+
+            </div>
+
+
+            <div class="gov-table-wrapper">
+
+                <table class="gov-table">
+
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Issue</th>
+                            <th>Ward</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Department</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="complaint-table">
+
+                    </tbody>
+
+                </table>
+
+                <p id="empty-message" class="empty-message" hidden>
+                    No matching complaints found.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- WARD PERFORMANCE -->
+
+        <section class="gov-panel" id="performance">
+
+            <div class="gov-panel-heading">
+                <div>
+                    <h2>Ward Performance</h2>
+                    <p>Sample ward-level resolution overview</p>
+                </div>
+            </div>
+
+            <div class="performance-grid">
+
+                <div class="performance-item">
+                    <span>Ward 01</span>
+                    <strong>82%</strong>
+                    <div class="performance-bar">
+                        <div style="width:82%"></div>
+                    </div>
+                </div>
+
+                <div class="performance-item">
+                    <span>Ward 02</span>
+                    <strong>65%</strong>
+                    <div class="performance-bar">
+                        <div style="width:65%"></div>
+                    </div>
+                </div>
+
+                <div class="performance-item">
+                    <span>Ward 03</span>
+                    <strong>91%</strong>
+                    <div class="performance-bar">
+                        <div style="width:91%"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="gov-footer">
+            NammaStreet © 2026 | Government Administration Portal
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+=== gov/script.js ===
+const API = "http://127.0.0.1:8000";
+let allIssues = [];
+
+async function loadDashboard() {
+  const res = await fetch(`${API}/api/issues`);
+  allIssues = await res.json();
+  populateWardDropdown();
+  updateStats();
+  renderTable();
+  loadPerformance();
+}
+
+function populateWardDropdown() {
+  const select = document.getElementById("ward-filter");
+  const current = select.value;
+  const wards = [...new Set(allIssues.map(i => i.ward))].sort((a, b) => a - b);
+  select.innerHTML = `<option value="all">All Wards</option>` +
+    wards.map(w => `<option value="${w}">Ward ${w}</option>`).join("");
+  if (current) select.value = current;
+}
+
+function updateStats() {
+  const stats = document.querySelectorAll(".gov-stat h2");
+  const pending = allIssues.filter(i => i.status === "Pending").length;
+  const resolved = allIssues.filter(i => i.status === "Resolved").length;
+  if (stats.length >= 3) {
+    stats[0].textContent = allIssues.length;
+    stats[1].textContent = pending;
+    stats[2].textContent = resolved;
+  }
+}
+
+function renderTable() {
+  const search = document.getElementById("complaint-search").value.toLowerCase();
+  const statusVal = document.getElementById("status-filter").value;
+  const wardVal = document.getElementById("ward-filter").value;
+
+  const filtered = allIssues.filter(i => {
+    const matchSearch = !search || i.title.toLowerCase().includes(search) || `#ns${i.id}`.includes(search);
+    const matchStatus = statusVal === "all" || i.status === statusVal;
+    const matchWard = wardVal === "all" || String(i.ward) === wardVal;
+    return matchSearch && matchStatus && matchWard;
+  });
+
+  const tbody = document.getElementById("complaint-table");
+  const emptyMsg = document.getElementById("empty-message");
+
+  if (!filtered.length) {
+    tbody.innerHTML = "";
+    emptyMsg.hidden = false;
+    return;
+  }
+  emptyMsg.hidden = true;
+
+  tbody.innerHTML = filtered.map(i => `
+    <tr>
+      <td>#NS${i.id}</td>
+      <td>${i.title}</td>
+      <td>Ward ${i.ward}</td>
+      <td>${i.category}</td>
+      <td>
+        <select onchange="updateStatus(${i.id}, this.value)">
+          ${["Pending", "In Progress", "Resolved"].map(s =>
+            `<option value="${s}" ${i.status === s ? "selected" : ""}>${s}</option>`
+          ).join("")}
+        </select>
+      </td>
+      <td>${i.dept || "General"}</td>
+    </tr>
+  `).join("");
+}
+
+async function updateStatus(id, newStatus) {
+  await fetch(`${API}/api/issues/${id}/status?status=${encodeURIComponent(newStatus)}`, {
+    method: "PATCH",
+  });
+  await loadDashboard();
+}
+
+async function loadPerformance() {
+  const res = await fetch(`${API}/api/wards/scores`);
+  const wards = await res.json();
+  const grid = document.querySelector(".performance-grid");
+  if (!grid || !wards.length) return;
+  grid.innerHTML = wards.map(w => `
+    <div class="performance-item">
+      <span>Ward ${w.ward}</span>
+      <strong>${w.score}%</strong>
+      <div class="performance-bar"><div style="width:${w.score}%"></div></div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("complaint-search").addEventListener("input", renderTable);
+document.getElementById("status-filter").addEventListener("change", renderTable);
+document.getElementById("ward-filter").addEventListener("change", renderTable);
+
+loadDashboard();
+=== seed.py ===
+from server.app.database import db_handler
+
+db = db_handler()
+db.setup_database()
+
+samples = [
+    ("Deep pothole near bus stop", "Roads & Footpaths", 12.9266, 77.5190, 10, "BBMP", "/uploads/pot.jpeg", "Near RR Nagar arch", "GBA City Corp - Roads & Infra", "Pending"),
+    ("Garbage piling at corner", "Solid Waste & Sanitation", 12.9250, 77.5830, 14, "BBMP", "/uploads/garbage.jpeg", "Jayanagar 4th block", "GBA City Corp - Solid Waste Mgmt", "Pending"),
+    ("Streetlight not working", "Streetlights & Electrical", 12.9352, 77.6245, 22, "BBMP", "/uploads/lamp.jpeg", "Koramangala 80ft road", "GBA City Corp / BESCOM", "In Progress"),
+    ("Sewage overflow on main road", "Drainage & Sewage", 12.9698, 77.7500, 35, "BBMP", "/uploads/sewage.jpeg", "Whitefield main", "BWSSB (Sewage) / GBA Corp (Stormwater)", "Pending"),
+    ("Road cave-in after rain", "Roads & Footpaths", 12.9355, 77.5140, 10, "BBMP", "/uploads/pot.jpeg", "Fixed yesterday", "GBA City Corp - Roads & Infra", "Resolved"),
+    ("Broken footpath slabs", "Roads & Footpaths", 12.9784, 77.6408, 22, "BBMP", "/uploads/footpath.jpeg", "Indiranagar 100ft rd", "GBA City Corp - Roads & Infra", "Resolved"),
+    ("Burst drinking water pipe", "Water Supply", 12.9141, 77.6412, 22, "BBMP", "/uploads/pipe.jpeg", "HSR Sector 2", "BWSSB", "Resolved"),
+]
+
+for title, cat, lat, lng, ward, corp, img, desc, dept, status in samples:
+    db.add_issue(title, cat, lat, lng, ward, corp, img, desc, dept)
+
+issues = db.get_issues(None, None, None, None, "Oldest")
+for issue, sample in zip(issues[-len(samples):], samples):
+    if sample[9] != "Pending":
+        db.update_status(issue["id"], sample[9])
+
+print("Seeded 7 Bengaluru issues with photos!")
+=== server/app/database.py ===
+import sqlite3
+from datetime import datetime
+from pathlib import Path
+
+class db_handler:
+    def __init__(self):
+        self.BASE_DIR = Path(__file__).parent.parent
+        self.DB_DIR = self.BASE_DIR / "database"
+        self.DB_NAME = self.DB_DIR / "issues.db"
+
+    # DB : ID {auto increment} | Title | Desc | Category | Lat | Lng | Ward | Corp | Dept | Image URL | Status | Time Raised | Time Pended Resolve | Time Resolved |
+    def setup_database(self):
+        self.DB_DIR.mkdir(parents=True, exist_ok=True)
+
+        conn = sqlite3.connect(self.DB_NAME)
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS issues (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                desc TEXT,
+                category TEXT NOT NULL,
+
+                lat REAL NOT NULL,
+                lng REAL NOT NULL,
+                ward INTEGER NOT NULL,
+                corp TEXT NOT NULL,
+                dept TEXT,
+
+                image_url TEXT NOT NULL,
+                status TEXT NOT NULL,
+
+                time_raised REAL NOT NULL,
+                time_pended_resolved REAL,
+                time_resolved REAL
+            )
+        """)
+
+        conn.commit()
+        conn.close()
+
+        print("Table Created Successfully")
+
+    def add_issue(self, title: str, category: str, lat:float, lng:float, ward:int, corp: str, image_url: str, desc: str = "", dept: str =""):
+        
+        conn = sqlite3.connect(self.DB_NAME)
+        cursor = conn.cursor()
+
+        # Default Vals
+        time_raised = datetime.now().timestamp()
+        status = "Pending"
+
+        cursor.execute("""
+            INSERT INTO issues (
+                title,
+                desc,
+                category,
+                lat,
+                lng,
+                ward,
+                corp,
+                dept,
+                image_url,
+                status,
+                time_raised
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (title, desc, category, lat, lng, ward, corp, dept, image_url, status, time_raised))
+
+        conn.commit()
+        conn.close()
+
+    def get_issues(self, ward: int, category: str, status: str, corp: str, sort: str ) -> list[dict]:
+
+        conn = sqlite3.connect(self.DB_NAME)
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+
+        query = "SELECT * FROM issues WHERE 1=1"
+        params = []
+
+        # Attachment of Filters and Sorting
+        filters = {
+            "ward": ward,
+            "category": category,
+            "status": status,
+            "corp": corp,
+        }
+
+        sort_options = {
+            "Newest": "time_raised DESC",
+            "Oldest": "time_raised ASC"
+        }
+
+        for column, value in filters.items():
+            if value is not None:
+                query += f" AND {column} = ?"
+                params.append(value)
+
+        order_by = sort_options.get(sort, "time_raised DESC")
+        query += f" ORDER BY {order_by}"
+
+        cursor.execute(query, params)
+        rows = cursor.fetchall()
+        conn.close()    
+
+        return [dict(row) for row in rows]
+
+    def update_status(self, issue_id: int, status: str) -> bool:
+        conn = sqlite3.connect(self.DB_NAME)
+        cursor = conn.cursor()
+
+        now = datetime.now().timestamp()
+
+        if(status == "Resolved"):
+            cursor.execute("UPDATE issues SET status = ?, time_resolved = ? WHERE id = ?", (status, now, issue_id))
+        elif(status == "Pending Resolved"):
+            cursor.execute("UPDATE issues SET status = ?, time_pended_resolved = ? WHERE id = ?", (status, now, issue_id))
+        else:
+            cursor.execute("UPDATE issues SET status = ? WHERE id = ?", (status, issue_id))
+
+        success = cursor.rowcount >0
+        conn.commit()
+        conn.close()
+
+        return success
+
+    def get_ward_scores(self) -> list[dict]:
+        conn = sqlite3.connect(self.DB_NAME)
+        conn.row_factory = sqlite3.Row
+
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT
+                ward,
+                corp,
+                COUNT(*) AS total,
+                SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END) AS resolved
+            FROM issues
+            GROUP BY ward
+            ORDER BY ward ASC
+        """)
+
+        rows = cursor.fetchall()
+        conn.close()
+
+
+        results = []
+        for r in rows:
+            total = r["total"]
+            resolved = r["resolved"] or 0
+
+            if(total > 0):
+                score = round((resolved/total) * 100)
+            else:
+                score = 0
+
+            results.append({
+                "ward": r["ward"],
+                "corp": r["corp"],
+                "total": total,
+                "resolved": resolved,
+                "score": score,
+            })
+
+        return results
+=== server/app/logic.py ===
+from PIL import Image, ExifTags
+from pathlib import Path
+from datetime import datetime, timedelta
+import math, json
+from shapely.geometry import shape, Point
+
+
+def haversine_distance(lat1: float, lat2:float, lng1: float, lng2:float):
+    R = 6371000
+
+    diff_lat = math.radians(lat2 - lat1)
+    diff_lng = math.radians(lng2 - lng1)
+
+    # Haversine Formula a = sin^2(d_lat / 2) + cos (lat_1) cos(lat_2) sin^2(d_lng/2) ; c = 2 arcsin(a^(1/2)) [arctan2 for higher precision]
+    a = (math.sin(diff_lat/2))**2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * (math.sin(diff_lng/2))**2
+    c = 2 * math.atan2( math.sqrt(a), math.sqrt(1-a))
+
+    return R * c
+
+class ImageVerifier:
+    def __init__(self):
+        pass
+
+    def is_valid_image(self, image_file, lat: float, lng:float) -> bool:
+        image = Image.open(image_file)
+        exif = image.getexif()
+
+        # IFD -> Image File Directory: Allows pointing to sub-directories in Image EXIFs
+
+        # Timestamps (stored in Camera IFD)
+        DateTimeOriginal_id = 36867
+        DateTime_id = 306
+
+        camera_ifd = exif.get_ifd(ExifTags.IFD.Exif)
+        raw_original_datetime = camera_ifd.get(DateTimeOriginal_id)
+        raw_datetime= exif.get(DateTime_id)
+
+        # In case of Stripped EXIF
+        if not raw_original_datetime or not raw_datetime:
+            return 0
+
+        formatted_original_datetime = datetime.strptime(raw_original_datetime, "%Y:%m:%d %H:%M:%S")
+        formatted_datetime = datetime.strptime(raw_datetime, "%Y:%m:%d %H:%M:%S")
+
+        if( not self.image_valid_time(formatted_original_datetime, formatted_datetime)):
+           return 0
+        
+        # Location (stored in GPS IFD) -> 1-> N/S, 2-> DMS, 3-> W/E, 4 -> DMS
+
+        gps_ifd = exif.get_ifd(ExifTags.IFD.GPSInfo)
+
+        # In Case of Stripped EXIF  
+        if( not all(k in gps_ifd for k in (1,2,3,4))):
+            return 0
+        
+        img_lat = self.location_dms_to_decimal(gps_ifd[2], gps_ifd[1])
+        img_lng = self.location_dms_to_decimal(gps_ifd[4], gps_ifd[3])
+
+        if( not self.image_valid_location(lat, img_lat, lng, img_lng)) :
+            return 0
+
+        return 1
+
+    def image_valid_time(self, original_datetime: datetime, modified_datetime: datetime):
+        
+        # Check for Time difference between Original and Modified [10 second for testing so we can show]
+        if( modified_datetime - original_datetime > timedelta(seconds=10)):
+            return 0
+
+        # Check for Time difference between Original and Modified
+        if( datetime.now() - original_datetime > timedelta(hours=5)):
+            return 0
+
+        return 1
+
+    def location_dms_to_decimal(self, dms: tuple, reference: str):
+        degree, minute, second = dms
+        decimal_val = float(degree) + float(minute)/60 + float(second)/3600
+
+        if(reference in ('S', 'W')):
+            decimal_val = -decimal_val
+
+        return round(decimal_val, 6)
+        
+
+    def image_valid_location(self, lat:float, img_lat:float, lng:float, img_lng:float):
+        if( haversine_distance (lat, img_lat, lng, img_lng) > 500):
+            return 0
+
+        return 1
+
+class WardHandler:
+    def __init__(self):
+        self.DATA_DIR = Path(__file__).parent.parent.parent / "data/bengaluru_wards.geojson"
+        self.WARDS = []
+
+        with open(self.DATA_DIR, encoding="utf-8") as f:
+            self.WARDS = [(shape(ft["geometry"]), ft["properties"])
+                    for ft in json.load(f)["features"]]
+            
+    def obtain_ward(self,lat, lng):
+        point = Point(lng, lat)
+        for polygon, props in self.WARDS:
+            if polygon.intersects(point):
+                return {
+                    "ward_id": props["ward_id"],
+                    "ward": props["ward_name"],
+                    "corporation": props["Corporation"],
+                }
+        return None   
+=== server/app/main.py ===
+# Main.py
+from fastapi import FastAPI, Form, File, UploadFile, HTTPException
+from pathlib import Path
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+
+from server.app.manager import IssueManager
+
+app = FastAPI()
+manager = IssueManager()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+UPLOAD_DIR = Path(__file__).parent.parent.parent / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
+
+@app.post("/api/issues")
+def raise_issue(
+    title: str = Form(...),
+    category: str = Form(...),
+    desc: str = Form(""),
+    lat: float = Form(...),
+    lng: float =  Form(...),
+    image: UploadFile = File(...)
+):      
+    try:
+        manager.create_issue(title, desc, category, lat, lng, image.file)
+        return {"status":"ok"}
+    
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Server error: {str(e)}")
+
+@app.get("/api/issues")
+def fetch_issue(
+    ward: int | None  = None,
+    category: str | None = None,
+    status: str | None = None,
+    corp: str| None = None,
+    sort: str = "Newest"
+):
+    return manager.fetch_issues(ward, category, status, corp, sort)
+
+
+@app.patch("/api/issues/{issue_id}/status")
+def change_status(
+    issue_id: int, 
+    status: str):
+
+    if not manager.update_status(issue_id, status):
+        raise HTTPException(status_code=404, detail="Issue not found")
+    
+    return {"status": "ok"}
+
+@app.get("/api/wards/scores")
+def ward_scores():
+    return manager.get_ward_scores()
+=== server/app/manager.py ===
+from server.app.database import db_handler
+import server.app.logic as logic
+
+import uuid
+from PIL import Image
+from pathlib import Path
+
+
+class IssueManager():
+    def __init__(self):
+        self.db = db_handler()
+        self.imgVerify = logic.ImageVerifier()
+        self.wardHandler = logic.WardHandler()
+
+        self.db.setup_database()
+
+        self.BASE_DIR = Path(__file__).parent.parent.parent
+        self.UPLOAD_DIR = self.BASE_DIR / "uploads"
+
+        self.UPLOAD_DIR.mkdir(parents= True, exist_ok=True)
+
+        self.category_to_dept = {
+            "Roads & Footpaths": "GBA City Corp - Roads & Infra",
+            "Solid Waste & Sanitation": "GBA City Corp - Solid Waste Mgmt",
+            "Water Supply": "BWSSB",
+            "Drainage & Sewage": "BWSSB (Sewage) / GBA Corp (Stormwater)",
+            "Streetlights & Electrical": "GBA City Corp / BESCOM",
+            "Parks, Trees & Public Spaces": "GBA City Corp - Horticulture / Forestry",
+            "Public Health & Animals": "GBA City Corp - Health / Animal Husbandry",
+            "Buildings & Urban Violations": "GBA City Corp - Town Planning / Revenue",
+            "Other / Custom": "GBA City Corp - General Ward Triage",
+        }
+
+    def create_issue(self, title:str, desc:str, category:str, lat:float, lng:float, image_file):
+
+        file_name = self.image_handle(image_file, lat, lng)
+
+        wardData= self.wardHandler.obtain_ward(lat, lng)
+        ward = wardData["ward_id"]
+        corp = wardData["corporation"]
+
+        dept = self.category_to_dept.get(category, "Other")
+        image_url = f"/uploads/{file_name}"
+
+        self.db.add_issue(title, category, lat, lng, ward, corp, image_url, desc, dept)       
+        
+
+    def fetch_issues(self, ward, category, status, corp, sort):
+
+        result = self.db.get_issues(ward, category, status, corp, sort)
+
+        return result
+
+    def update_status(self, issue_id: int, status: str):
+        return self.db.update_status(issue_id, status)
+
+    def get_ward_scores(self):
+        return self.db.get_ward_scores() 
+        
+
+    def image_handle(self, image_file, lat:float, lng:float):
+        # Image Verification and Storage
+        if( not self.imgVerify.is_valid_image(image_file, lat, lng)):
+            raise ValueError("Image Failed EXIF Verification")
+    
+        file_name = f"{uuid.uuid4().hex}.jpg"
+        file_dest = self.UPLOAD_DIR / file_name
+
+        image_file.seek(0)
+        with Image.open(image_file) as img:
+            img.convert("RGB").save(file_dest, format = "JPEG", quality=85)
+
+        return file_name
