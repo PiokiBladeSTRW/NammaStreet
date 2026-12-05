@@ -8,6 +8,35 @@
     <title>NammaStreet | Government Portal</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .brand-title {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .brand-title .en,
+        .brand-title .kn {
+            display: inline-block;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .brand-title .kn {
+            position: absolute;
+            left: 0;
+            top: 0;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(6px);
+        }
+        .brand-title:hover .en {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+        .brand-title:hover .kn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
 </head>
 
 <body class="official-body">
@@ -19,7 +48,10 @@
     <aside class="gov-sidebar">
 
         <div class="gov-brand">
-            <h2>NammaStreet</h2>
+            <h1 class="brand-title">
+                <span class="en">NammaStreet</span>
+                <span class="kn">ನಮ್ಮ ರಸ್ತೆಗಳು</span>
+            </h1>
             <p>Your city. Your voice.<br>Our responsibility.</p>
         </div>
 
