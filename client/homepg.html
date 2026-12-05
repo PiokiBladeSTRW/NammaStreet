@@ -101,8 +101,9 @@
                         and help bring attention to them.
                     </p>
 
-                    <button class="report-button">
-                        Report an Issue
+                    <button class="report-button" onclick="openReport()">
+                      Report an Issue 
+
                     </button>
 
                 </div>
@@ -114,110 +115,7 @@
     </div>
 
 
-    <!-- =================================
-         COMPLAINT REPORT POPUP
-    ================================== -->
-
-    <div class="popup-overlay">
-
-        <div class="complaint-popup">
-
-            <!-- POPUP HEADER -->
-
-            <div class="popup-header">
-
-                <div>
-                    <p class="small-heading">NAMMASTREET</p>
-                    <h2>Report an Issue</h2>
-                    <p>Help us make your neighbourhood better.</p>
-                </div>
-
-                <button class="close-popup">&times;</button>
-
-            </div>
-
-
-            <!-- ISSUE CATEGORY -->
-
-            <div class="form-group">
-
-                <label>Select Issue Category</label>
-
-                <select>
-                    <option value="">Choose a category</option>
-                    <option>Roads & Potholes</option>
-                    <option>Garbage & Waste</option>
-                    <option>Water Supply</option>
-                    <option>Streetlights</option>
-                    <option>Drainage & Sewage</option>
-                    <option>Public Infrastructure</option>
-                    <option>Other</option>
-                </select>
-
-            </div>
-
-
-            <!-- PHOTO UPLOAD -->
-
-            <div class="form-group">
-
-                <label>Upload Issue Photo</label>
-
-                <div class="upload-box">
-
-                    <span>📸</span>
-
-                    <p>Choose a photograph of the issue</p>
-
-                    <input type="file" accept="image/*">
-
-                </div>
-
-            </div>
-
-
-            <!-- LOCATION -->
-
-            <div class="form-group">
-
-                <label>Issue Location</label>
-
-                <button type="button" class="location-button">
-                    📍 Use My Current Location
-                </button>
-
-                <button type="button" class="manual-location">
-                    Select Location on Map
-                </button>
-
-            </div>
-
-
-            <!-- DESCRIPTION -->
-
-            <div class="form-group">
-
-                <label>Describe the Issue</label>
-
-                <textarea
-                    rows="4"
-                    placeholder="Tell us what happened and where...">
-                </textarea>
-
-            </div>
-
-
-            <!-- SUBMIT -->
-
-            <button type="button" class="submit-report">
-                Submit Complaint →
-            </button>
-
-            <p class="privacy-note">
-                Your report helps make civic services more accountable.
-            </p>
-
-        </div>
+    
 
     </div>
     <div class="popup-overlay" id="reportPopup">
