@@ -64,11 +64,11 @@ class ImageVerifier:
     def image_valid_time(self, original_datetime: datetime, modified_datetime: datetime):
         
         # Check for Time difference between Original and Modified [10 second for testing so we can show]
-        if( modified_datetime - original_datetime > datetime.timedelta(seconds=10)):
+        if( modified_datetime - original_datetime > timedelta(seconds=10)):
             return 0
 
         # Check for Time difference between Original and Modified
-        if( datetime.now() - original_datetime > datetime.timedelta(hours=5)):
+        if( datetime.now() - original_datetime > timedelta(hours=5)):
             return 0
 
         return 1
