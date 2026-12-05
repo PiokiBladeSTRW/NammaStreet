@@ -48,5 +48,4 @@ def fetch_issue(
     corp: str| None = None,
     sort: str = "Newest"
 ):
-    IssueManager.fetch_issues(ward, category, status, corp, sort)
-    return {"status": "ok"}
+    return IssueManager.fetch_issues(ward, category, status, corp, sort)
