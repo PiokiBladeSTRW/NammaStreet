@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +10,6 @@
 
     <link rel="stylesheet" href="style.css">
 </head>
-
 
 <body class="official-body">
 
@@ -58,7 +58,8 @@
 
     </aside>
 
-<!-- MAIN DASHBOARD -->
+
+    <!-- MAIN DASHBOARD -->
 
     <main class="gov-main">
 
@@ -96,7 +97,8 @@
                 <span class="ward-count">369 WARDS</span>
             </div>
 
-                        <!-- STATISTICS -->
+
+            <!-- STATISTICS -->
 
             <div class="gov-stats">
 
@@ -128,7 +130,24 @@
 
         </section>
 
-ward-filter">
+
+        <!-- WARD MANAGEMENT -->
+
+        <section class="gov-panel" id="wards">
+
+            <div class="gov-panel-heading">
+                <div>
+                    <h2>Ward Management</h2>
+                    <p>Access complaints and performance by ward</p>
+                </div>
+            </div>
+
+            <div class="ward-controls">
+
+                <div>
+                    <label for="ward-filter">Select Ward</label>
+
+                    <select id="ward-filter">
                         <option value="all">All 369 Wards</option>
                     </select>
                 </div>
@@ -142,3 +161,187 @@ ward-filter">
 
         </section>
 
+
+        <!-- ALL COMPLAINTS -->
+
+        <section class="gov-panel" id="complaints">
+
+            <div class="gov-panel-heading">
+
+                <div>
+                    <h2>All Citizen Complaints</h2>
+                    <p>Complaints received from the citizen platform</p>
+                </div>
+
+                <span class="record-count">Central Records</span>
+
+            </div>
+
+
+            <div class="complaint-filters">
+
+                <input
+                    type="text"
+                    id="complaint-search"
+                    placeholder="Search complaint ID or issue..."
+                >
+
+                <select id="status-filter">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Escalated">Escalated</option>
+                </select>
+
+            </div>
+
+
+            <div class="gov-table-wrapper">
+
+                <table class="gov-table">
+
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Issue</th>
+                            <th>Ward</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="complaint-table">
+
+                        <tr data-ward="Ward 01" data-status="Pending">
+                            <td>#NS1001</td>
+                            <td>Road damage</td>
+                            <td>Ward 01</td>
+                            <td>Roads</td>
+                            <td><span class="gov-status pending">Pending</span></td>
+                            <td>High</td>
+                        </tr>
+
+                        <tr data-ward="Ward 02" data-status="In Progress">
+                            <td>#NS1002</td>
+                            <td>Garbage overflow</td>
+                            <td>Ward 02</td>
+                            <td>Sanitation</td>
+                            <td><span class="gov-status progress">In Progress</span></td>
+                            <td>Medium</td>
+                        </tr>
+
+                        <tr data-ward="Ward 03" data-status="Resolved">
+                            <td>#NS1003</td>
+                            <td>Streetlight failure</td>
+                            <td>Ward 03</td>
+                            <td>Electricity</td>
+                            <td><span class="gov-status resolved">Resolved</span></td>
+                            <td>Low</td>
+                        </tr>
+
+                        <tr data-ward="Ward 01" data-status="Escalated">
+                            <td>#NS1004</td>
+                            <td>Water leakage</td>
+                            <td>Ward 01</td>
+                            <td>Water Supply</td>
+                            <td><span class="gov-status escalated">Escalated</span></td>
+                            <td>High</td>
+                        </tr>
+
+                        <tr data-ward="Ward 04" data-status="Pending">
+                            <td>#NS1005</td>
+                            <td>Drainage blockage</td>
+                            <td>Ward 04</td>
+                            <td>Drainage</td>
+                            <td><span class="gov-status pending">Pending</span></td>
+                            <td>High</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <p id="empty-message" class="empty-message" hidden>
+                    No matching complaints found.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- WARD PERFORMANCE -->
+
+        <section class="gov-panel" id="performance">
+
+            <div class="gov-panel-heading">
+                <div>
+                    <h2>Ward Performance</h2>
+                    <p>Sample ward-level resolution overview</p>
+                </div>
+            </div>
+
+            <div class="performance-grid">
+
+                <div class="performance-item">
+                    <span>Ward 01</span>
+                    <strong>82%</strong>
+                    <div class="performance-bar">
+                        <div style="width:82%"></div>
+                    </div>
+                </div>
+
+                <div class="performance-item">
+                    <span>Ward 02</span>
+                    <strong>65%</strong>
+                    <div class="performance-bar">
+                        <div style="width:65%"></div>
+                    </div>
+                </div>
+
+                <div class="performance-item">
+                    <span>Ward 03</span>
+                    <strong>91%</strong>
+                    <div class="performance-bar">
+                        <div style="width:91%"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ESCALATIONS -->
+
+        <section class="gov-panel" id="escalations">
+
+            <h2>Escalation Management</h2>
+
+            <p>
+                Monitor complaints that require intervention
+                from higher municipal authorities.
+            </p>
+
+            <div class="escalation-summary">
+                <h2>500</h2>
+                <span>Sample escalated complaints across all wards</span>
+            </div>
+
+        </section>
+
+
+        <footer class="gov-footer">
+            NammaStreet © 2026 | Government Administration Portal
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
