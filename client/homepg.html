@@ -204,9 +204,8 @@
     }
 
     // Step 1: category cards
-    $("categoryGrid").innerHTML = Object.keys(TAXONOMY).map(name =>
-      `<button class="cat-card" onclick="pickCategory('${name.replace(/'/g,"\\'")}')">
-         <span>${TAXONOMY[name].icon}</span>${name}</button>`).join("");
+     $("categoryGrid").innerHTML = Object.keys(TAXONOMY).map(name =>
+  `<button class="cat-card" onclick="pickCategory('${name.replace(/'/g,"\\'")}')">${name}</button>`).join("");
 
     // Step 2: sub-categories
     function pickCategory(name){
