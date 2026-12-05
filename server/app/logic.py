@@ -97,12 +97,9 @@ class WardHandler:
         with open(self.DATA_DIR, encoding="utf-8") as f:
             self.WARDS = [(shape(ft["geometry"]), ft["properties"])
                     for ft in json.load(f)["features"]]
-
-    def obtain_ward(self, lat, lng):
-        return 10
-
-    def find_ward(self,lat, lon):
-        point = Point(lon, lat)
+            
+    def obtain_ward(self,lat, lng):
+        point = Point(lng, lat)
         for polygon, props in self.WARDS:
             if polygon.intersects(point):
                 return {
