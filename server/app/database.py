@@ -1,4 +1,5 @@
 import sqlite3
+import datetime
 from pathlib import Path
 
 class db_handler:
@@ -30,9 +31,9 @@ class db_handler:
                 image_url TEXT NOT NULL,
                 status TEXT NOT NULL,
 
-                time_raised INT NOT NULL,
-                time_pended_resolved INT,
-                time_resolved INT
+                time_raised REAL NOT NULL,
+                time_pended_resolved REAL,
+                time_resolved REAL
             )
         """)
 
@@ -40,3 +41,33 @@ class db_handler:
         conn.close()
 
         print("Table Created Successfully")
+
+    def add_issue(self, title: str, category: str, lat:float, lng:float, ward:int, corp: str, image_url: str, desc: str = "", dept: str =""):
+        
+        conn = sqlite3.connect(self.DB_NAME)
+        cursor = conn.cursor()
+
+        # Default Vals
+        time_raised = datetime.now().timestamp()
+        status = "Pending"
+
+        cursor.execute("""
+            INSERT INTO issues (
+                title,
+                desc,
+                category,
+                lat,
+                lng,
+                ward,
+                corp,
+                dept,
+                image_url,
+                status,
+                time_raised
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (title, desc, category, lat, lng, ward, corp, dept, image_url, status, time_raised))
+
+        conn.commit()
+        conn.close()
+
