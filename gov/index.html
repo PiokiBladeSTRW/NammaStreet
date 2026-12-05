@@ -32,12 +32,12 @@
                 ▦ Dashboard
             </a>
 
-            <a href="#complaints" class="gov-link">
-                ▤ All Complaints
+            <a href="#wards" class="gov-link">
+                ◫ Ward Selection
             </a>
 
-            <a href="#wards" class="gov-link">
-                ◫ Ward Management
+            <a href="#complaints" class="gov-link">
+                ▤ All Complaints
             </a>
 
             <a href="#performance" class="gov-link">
@@ -120,12 +120,6 @@
                     <small>Marked resolved</small>
                 </div>
 
-                <div class="gov-stat">
-                    <p>Escalated</p>
-                    <h2 class="red-text">500</h2>
-                    <small>Requires intervention</small>
-                </div>
-
             </div>
 
         </section>
@@ -191,7 +185,6 @@
                     <option value="Pending">Pending</option>
                     <option value="In Progress">In Progress</option>
                     <option value="Resolved">Resolved</option>
-                    <option value="Escalated">Escalated</option>
                 </select>
 
             </div>
@@ -208,56 +201,11 @@
                             <th>Ward</th>
                             <th>Category</th>
                             <th>Status</th>
-                            <th>Priority</th>
+                            <th>Department</th>
                         </tr>
                     </thead>
 
                     <tbody id="complaint-table">
-
-                        <tr data-ward="Ward 01" data-status="Pending">
-                            <td>#NS1001</td>
-                            <td>Road damage</td>
-                            <td>Ward 01</td>
-                            <td>Roads</td>
-                            <td><span class="gov-status pending">Pending</span></td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-ward="Ward 02" data-status="In Progress">
-                            <td>#NS1002</td>
-                            <td>Garbage overflow</td>
-                            <td>Ward 02</td>
-                            <td>Sanitation</td>
-                            <td><span class="gov-status progress">In Progress</span></td>
-                            <td>Medium</td>
-                        </tr>
-
-                        <tr data-ward="Ward 03" data-status="Resolved">
-                            <td>#NS1003</td>
-                            <td>Streetlight failure</td>
-                            <td>Ward 03</td>
-                            <td>Electricity</td>
-                            <td><span class="gov-status resolved">Resolved</span></td>
-                            <td>Low</td>
-                        </tr>
-
-                        <tr data-ward="Ward 01" data-status="Escalated">
-                            <td>#NS1004</td>
-                            <td>Water leakage</td>
-                            <td>Ward 01</td>
-                            <td>Water Supply</td>
-                            <td><span class="gov-status escalated">Escalated</span></td>
-                            <td>High</td>
-                        </tr>
-
-                        <tr data-ward="Ward 04" data-status="Pending">
-                            <td>#NS1005</td>
-                            <td>Drainage blockage</td>
-                            <td>Ward 04</td>
-                            <td>Drainage</td>
-                            <td><span class="gov-status pending">Pending</span></td>
-                            <td>High</td>
-                        </tr>
 
                     </tbody>
 
@@ -312,26 +260,6 @@
             </div>
 
         </section>
-
-
-        <!-- ESCALATIONS -->
-
-        <section class="gov-panel" id="escalations">
-
-            <h2>Escalation Management</h2>
-
-            <p>
-                Monitor complaints that require intervention
-                from higher municipal authorities.
-            </p>
-
-            <div class="escalation-summary">
-                <h2>500</h2>
-                <span>Sample escalated complaints across all wards</span>
-            </div>
-
-        </section>
-
 
         <footer class="gov-footer">
             NammaStreet © 2026 | Government Administration Portal
