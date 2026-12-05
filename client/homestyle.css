@@ -269,4 +269,88 @@ p {
     line-height: 1.6;
 }
 
+/* =================================
+   17. REPORT CARD
+================================= */
 
+.report-card {
+    background: var(--white);
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.report-icon {
+    width: 48px;
+    height: 48px;
+    background: #E8F2EC;
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.report-card h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.report-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.report-button {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.report-button:hover {
+    background: var(--dark-green);
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   18. NAVIGATION ANIMATIONS
+================================= */
+
+.nav-links a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* =================================
+   19. NAVIGATION HOVER MOVEMENT
+================================= */
+
+.nav-links a:hover {
+    transform: translateY(-3px);
+}
