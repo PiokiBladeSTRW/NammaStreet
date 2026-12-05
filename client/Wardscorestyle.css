@@ -1,6 +1,5 @@
-
 /* =====================================
-   1. GLOBAL RESET
+1. GLOBAL RESET
 ===================================== */
 
 * {
@@ -11,14 +10,14 @@
 
 
 /* =====================================
-   2. NAMMASTREET COLOUR THEME
+2. NAMMASTREET COLOUR THEME
 ===================================== */
 
 :root {
     --primary: #176B50;
     --dark-green: #104B3B;
 
-    --background: #F5F7F2;
+    --background: #FFFFFF;
     --white: #FFFFFF;
 
     --text: #202B27;
@@ -36,7 +35,7 @@
 
 
 /* =====================================
-   3. BODY
+3. BODY
 ===================================== */
 
 body {
@@ -47,18 +46,15 @@ body {
 
 
 /* =====================================
-   4. NAVIGATION BAR
+4. NAVIGATION BAR
 ===================================== */
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     padding: 22px 50px;
-
     background-color: var(--white);
-
     border-bottom: 1px solid var(--border);
 }
 
@@ -82,10 +78,8 @@ body {
 .nav-links a {
     text-decoration: none;
     color: var(--text);
-
     font-size: 14px;
     font-weight: 600;
-
     padding-bottom: 7px;
     transition: 0.3s;
 }
@@ -98,7 +92,7 @@ body {
 
 
 /* =====================================
-   5. MAIN PAGE CONTAINER
+5. MAIN PAGE CONTAINER
 ===================================== */
 
 .page-container {
@@ -109,7 +103,7 @@ body {
 
 
 /* =====================================
-   6. PAGE HEADING
+6. PAGE HEADING
 ===================================== */
 
 .page-heading {
@@ -138,7 +132,7 @@ body {
 
 
 /* =====================================
-   7. SUMMARY CARDS
+7. SUMMARY CARDS
 ===================================== */
 
 .stats-container {
@@ -150,12 +144,9 @@ body {
 
 .stat-card {
     background-color: var(--white);
-
     padding: 25px;
-
     border: 1px solid var(--border);
     border-radius: 14px;
-
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -182,7 +173,7 @@ body {
 
 
 /* =====================================
-   8. WARD SECTION
+8. WARD SECTION
 ===================================== */
 
 .ward-section {
@@ -204,18 +195,15 @@ body {
 
 
 /* =====================================
-   9. FILTER DROPDOWN
+9. FILTER DROPDOWN
 ===================================== */
 
 #wardFilter {
     padding: 11px 16px;
-
     border: 1px solid var(--border);
     border-radius: 8px;
-
     background-color: var(--white);
     color: var(--text);
-
     font-size: 13px;
     cursor: pointer;
     outline: none;
@@ -223,7 +211,7 @@ body {
 
 
 /* =====================================
-   10. WARD CARDS
+10. WARD CARDS
 ===================================== */
 
 .ward-grid {
@@ -234,12 +222,9 @@ body {
 
 .ward-card {
     background-color: var(--white);
-
     padding: 24px;
-
     border: 1px solid var(--border);
     border-radius: 14px;
-
     transition: 0.3s;
 }
 
@@ -250,7 +235,7 @@ body {
 
 
 /* =====================================
-   11. WARD CARD HEADER
+11. WARD CARD HEADER
 ===================================== */
 
 .ward-top {
@@ -290,7 +275,7 @@ body {
 
 
 /* =====================================
-   12. SCORE
+12. APPROVAL RATING & BREAKDOWN
 ===================================== */
 
 .ward-card h3 {
@@ -316,9 +301,36 @@ body {
     color: var(--primary);
 }
 
+.approval-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.metric-box {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.metric-box span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.metric-box strong {
+    font-size: 15px;
+    color: var(--dark-green);
+}
+
 
 /* =====================================
-   13. PROGRESS BAR
+13. PROGRESS BAR
 ===================================== */
 
 .progress-track {
@@ -348,11 +360,11 @@ body {
 
 
 /* =====================================
-   14. WARD DESCRIPTION
+14. WARD DESCRIPTION
 ===================================== */
 
 .ward-description {
-    margin-top: 18px;
+    margin-top: 16px;
     font-size: 12px;
     line-height: 1.6;
     color: var(--muted);
@@ -360,7 +372,7 @@ body {
 
 
 /* =====================================
-   15. FOOTER
+15. FOOTER
 ===================================== */
 
 .footer {
@@ -382,20 +394,17 @@ body {
 
 
 /* =====================================
-   16. RESPONSIVE DESIGN
+16. RESPONSIVE DESIGN
 ===================================== */
 
 @media (max-width: 900px) {
-
     .stats-container,
     .ward-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 @media (max-width: 600px) {
-
     .navbar {
         flex-direction: column;
         align-items: flex-start;
@@ -425,5 +434,4 @@ body {
         align-items: flex-start;
         gap: 18px;
     }
-
 }
