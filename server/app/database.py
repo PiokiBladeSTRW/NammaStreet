@@ -122,3 +122,44 @@ class db_handler:
 
         conn.commit()
         conn.close()
+
+    def get_ward_scores(self) -> list[dict]:
+        conn = sqlite3.connect(self.DB_NAME)
+        conn.row_factory = sqlite3.Row
+
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT
+                ward,
+                corp,
+                COUNT(*) AS total,
+                SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END) AS resolved
+            FROM issues
+            GROUP BY ward
+            ORDER BY ward ASC
+        """)
+
+        rows = cursor.fetchall()
+        conn.close()
+
+
+        results = []
+        for r in rows:
+            total = r["total"]
+            resolved = r["resolved"] or 0
+
+            if(total > 0):
+                score = round((resolved/total) * 100)
+            else:
+                score = 0
+
+            results.append({
+                "ward": r["ward"],
+                "corp": r["corp"],
+                "total": total,
+                "resolved": resolved,
+                "score": score,
+            })
+
+        return results
