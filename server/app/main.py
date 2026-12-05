@@ -48,7 +48,7 @@ def fetch_issue(
     corp: str| None = None,
     sort: str = "Newest"
 ):
-    return IssueManager.fetch_issues(ward, category, status, corp, sort)
+    return manager.fetch_issues(ward, category, status, corp, sort)
 
 
 @app.patch("/api/issues/{issue_id}/status")
