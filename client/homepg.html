@@ -7,6 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>NammaStreet | Your City. Your Voice.</title>
+<!-- Leaflet Map CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <link rel="stylesheet" href="homestyle.css">
 
@@ -16,12 +18,44 @@
 
 <div class="website-container">
 
-    <h1>NammaStreet</h1>
+    <!-- NAVBAR -->
+    <header class="navbar">
 
-    <p>Your city. Your voice. Our responsibility.</p>
+        <div class="brand">
+            <h1>NammaStreet</h1>
+            <p>Your city. Your voice. Our responsibility.</p>
+        </div>
+
+        <nav class="nav-links">
+            <a href="homepg.html" class="active">Home</a>
+            <a href="#">Ward Scores</a>
+        </nav>
+
+        <!-- MAIN HOMEPAGE CONTENT -->
+
+<main class="main-content">
+
+    <!-- LEFT SIDE: MAP -->
+    <section class="map-section">
+
+        <div class="map-heading">
+            <h2>Explore Your Neighbourhood</h2>
+            <p>Discover civic issues around your city.</p>
+        </div>
+
+        <div id="map"></div>
+
+    </section>
+
+</main>
+
+    </header>
 
 </div>
+<!-- Leaflet Map JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
+<!-- Your JavaScript -->
 <script src="script.js"></script>
 
 </body>
