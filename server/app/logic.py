@@ -1,5 +1,17 @@
 from PIL import Image, ExifTags
-import datetime
+import datetime, math
+
+def haversine_distance(lat1: float, lat2:float, lng1: float, lng2:float):
+    R = 6371000
+
+    diff_lat = math.radians(lat2 - lat1)
+    diff_lng = math.radians(lng2 - lng2)
+
+    # Haversine Formula a = sin^2(d_lat / 2) + cos (lat_1) cos(lat_2) sin^2(d_lng/2) ; c = 2 arcsin(a^(1/2)) [arctan2 for higher precision]
+    a = (math.sin(diff_lat/2))**2 + math.cos(lat1) * math.cos(lat2) * (math.sin(diff_lng/2))**2
+    c = 2 * math.atan2( a ** (1/2))
+
+    return R * c
 
 class ImageVerifier:
     def __init__(self):
@@ -30,6 +42,11 @@ class ImageVerifier:
         img_lat = self.location_dms_to_decimal(gps_ifd[2], gps_ifd[1])
         img_lng = self.location_dms_to_decimal(gps_ifd[4], gps_ifd[3])
 
+        if( not self.image_valid_location(self, lat, img_lat, lng, img_lng)) :
+            return 0
+
+        return 1
+
     def image_valid_time(self, original_datetime: datetime.datetime, modified_datetime: datetime.datetime):
         
         # Check for Time difference between Original and Modified
@@ -52,6 +69,8 @@ class ImageVerifier:
         return round(decimal_val, 6)
         
 
-    def image_valid_location(self, lat:float, lng:float, img_lat:float, img_lng:float):
-        # Distance Between given Co-ordinates handling
-        pass
+    def image_valid_location(self, lat:float, img_lat:float, lng:float, img_lng:float):
+        if( haversine_distance (lat, img_lat, lng, img_lng) > 500):
+            return 0
+
+        return 1
