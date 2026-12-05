@@ -19,8 +19,16 @@ class IssueManager():
 
         self.UPLOAD_DIR.mkdir(parents= True, exist_ok=True)
 
-        self.category_to_dept ={
-            "Roads": "Roads"
+        self.category_to_dept = {
+            "Roads & Footpaths": "GBA City Corp - Roads & Infra",
+            "Solid Waste & Sanitation": "GBA City Corp - Solid Waste Mgmt",
+            "Water Supply": "BWSSB",
+            "Drainage & Sewage": "BWSSB (Sewage) / GBA Corp (Stormwater)",
+            "Streetlights & Electrical": "GBA City Corp / BESCOM",
+            "Parks, Trees & Public Spaces": "GBA City Corp - Horticulture / Forestry",
+            "Public Health & Animals": "GBA City Corp - Health / Animal Husbandry",
+            "Buildings & Urban Violations": "GBA City Corp - Town Planning / Revenue",
+            "Other / Custom": "GBA City Corp - General Ward Triage",
         }
 
     def create_issue(self, title:str, desc:str, category:str, lat:float, lng:float, image_file):
