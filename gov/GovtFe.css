@@ -612,3 +612,44 @@ body.official-body {
     }
 }
 
+/* Citizen-verified closure notice */
+.closure-rule {
+    background: #F4F9F6;
+    border-left: 4px solid #176B50;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #1F2933;
+    margin-bottom: 14px;
+    line-height: 1.45;
+}
+
+/* Quick status tabs */
+.status-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.status-tab {
+    background: #FFFFFF;
+    border: 1px solid #CBD5D0;
+    color: #334E43;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.status-tab:hover {
+    background: #F0F5F2;
+}
+
+.status-tab.active {
+    background: #176B50;
+    border-color: #176B50;
+    color: #FFFFFF;
+    font-weight: 600;
+}
