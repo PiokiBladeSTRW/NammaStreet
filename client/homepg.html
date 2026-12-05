@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NammaStreet | Your City. Your Voice.</title>
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Main CSS (must be in the same folder as this file) -->
+    <link rel="stylesheet" href="homestyle.css">
+    <a href="WardScores.html">Ward Scores</a>
+</head>
+
+<body>
+
+    <div class="website-container">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+            <div class="brand">
+                <h1>NammaStreet</h1>
+                <p>Your city. Your voice. Our responsibility.</p>
+            </div>
+            <nav class="nav-links">
+                <a href="homepg.html" class="active">Home</a>
+                <a href="#">Ward Scores</a>
+            </nav>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- LEFT: MAP -->
+            <section class="map-section">
+                <div class="map-heading">
+                    <h2>Explore Your Neighbourhood</h2>
+                    <p>Tap a pin to see details. Tap anywhere else on the map to report an issue there.</p>
+                </div>
+
+                <div id="map"></div>
+
+                <div class="map-legend">
+                    <span><i style="background:#D64545"></i>Open</span>
+                    <span><i style="background:#E8A100"></i>Fixed? Needs your check</span>
+                    <span><i style="background:#2E8B57"></i>Verified fixed</span>
+                    <span><i style="background:#7A1020"></i>Disputed</span>
+                </div>
+            </section>
+
+            <!-- RIGHT: INFO -->
+            <section class="right-section">
+
+                <div class="welcome-card">
+                    <p class="small-heading">WELCOME TO NAMMASTREET</p>
+                    <h2>Your city deserves better.</h2>
+                    <p>Discover local issues, raise your voice and help make your neighbourhood better.</p>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">+</div>
+                    <h2>Something needs fixing?</h2>
+                    <p>Report civic issues in your neighbourhood and help bring attention to them.</p>
+                    <button class="report-button" onclick="openReport()">Report an Issue</button>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+
+    <!-- =================================
+         REPORT POPUP (3 steps)
+    ================================== -->
+    <div class="popup-overlay" id="reportPopup">
+        <div class="complaint-popup">
+
+            <div class="popup-header">
+                <div>
+                    <p class="small-heading">NAMMASTREET</p>
+                    <h2 id="popupTitle">What's the problem?</h2>
+                    <p id="popupSub">Choose a category</p>
+                </div>
+                <button class="close-popup" onclick="closeReport()">&times;</button>
+            </div>
+
+            <!-- Step 1: categories -->
+            <div id="step1">
+                <div class="category-grid" id="categoryGrid"></div>
+            </div>
+
+            <!-- Step 2: sub-categories -->
+            <div id="step2" style="display:none">
+                <button class="back-btn" onclick="goStep(1)">← Back</button>
+                <div id="subList"></div>
+            </div>
+
+            <!-- Step 3: details -->
+            <div id="step3" style="display:none">
+                <button class="back-btn" onclick="goStep(2)">← Back</button>
+                <div class="selected-box" id="selectedBox"></div>
+
+                <div class="form-group">
+                    <label>Issue Location</label>
+                    <button type="button" class="location-button" onclick="getLocation()">📍 Use My Current Location</button>
+                    <button type="button" class="manual-location" onclick="pickOnMap()">Select Location on Map</button>
+                    <p id="locText" class="hint-text">No location chosen yet</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Issue Photo</label>
+                    <div class="upload-box">
+                        <span>📸</span>
+                        <p>Choose a clear photograph of the issue</p>
+                        <input type="file" id="photoInput" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Describe the Issue (optional)</label>
+                    <textarea id="descInput" rows="3" placeholder="Near the temple, about 2 ft wide"></textarea>
+                </div>
+
+                <button type="button" class="submit-report" onclick="submitReport()">Submit Complaint →</button>
+                <p class="privacy-note">Your report helps make civic services more accountable.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+
+    <!-- Leaflet library (must come BEFORE our script) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+    /* ==========================================
+       1. CATEGORIES (from the Municipal Grievance Taxonomy PDF)
+    ========================================== */
+    const TAXONOMY = {
+      "Roads & Footpaths": {icon:"🛣️", route:"GBA City Corp – Roads & Infra", subs:[
+        "Potholes / damaged road surface","Road dug up and left unrestored",
+        "Broken, uneven, or missing footpath slabs","Footpath encroachment",
+        "Unscientific or damaged speed breakers","Missing road signage or faded crossings"]},
+      "Solid Waste & Sanitation": {icon:"🗑️", route:"GBA City Corp – Solid Waste Mgmt", subs:[
+        "Garbage blackspot / illegal dumping","Door-to-door collection not happening",
+        "Overflowing public dustbins","C&D debris dumped on road","Dead animal removal",
+        "Open burning of garbage","Unclean or locked public toilets"]},
+      "Water Supply": {icon:"🚰", route:"BWSSB", subs:[
+        "Burst or leaking drinking water pipe","No water supply / irregular supply",
+        "Contaminated, muddy, or foul-smelling water","Low water pressure"]},
+      "Drainage & Sewage": {icon:"💧", route:"BWSSB (Sewage) / GBA Corp (Stormwater)", subs:[
+        "Overflowing manhole / sewage leak","Missing or broken manhole cover",
+        "Blocked stormwater drain","Waterlogging / street flooding"]},
+      "Streetlights & Electrical": {icon:"💡", route:"GBA City Corp / BESCOM", subs:[
+        "Streetlight not working / dark stretch","Streetlight glowing during daytime",
+        "Leaning, damaged, or exposed electrical pole","Low-hanging, snapped, or sparking wires",
+        "Open or sparking transformer box"]},
+      "Parks, Trees & Public Spaces": {icon:"🌳", route:"GBA City Corp – Horticulture / Forestry", subs:[
+        "Fallen tree or branch blocking road/footpath","Dead or dangerously leaning tree",
+        "Illegal tree cutting","Poorly maintained park / broken equipment","Lake pollution or encroachment"]},
+      "Public Health & Animals": {icon:"🐕", route:"GBA City Corp – Health / Animal Husbandry", subs:[
+        "Mosquito breeding / fogging requested","Stray dog menace / aggressive pack",
+        "Stray cattle blocking traffic","Unhygienic food stall / commercial waste"]},
+      "Buildings & Urban Violations": {icon:"🏗️", route:"GBA City Corp – Town Planning / Revenue", subs:[
+        "Unauthorized construction / setback violation","Illegal hoardings, flexes, or banners",
+        "Noise pollution from construction or commercial sites","Vacant plot overgrown with weeds and garbage"]},
+      "Other / Custom": {icon:"📝", route:"GBA City Corp – General Ward Triage", subs:[
+        "Other street-level issue"]}
+    };
+
+    let chosenCat = "", chosenSub = "", chosenLoc = null, pickingMode = false;
+    const $ = id => document.getElementById(id);
+
+    function toast(msg){
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => t.classList.remove("show"), 3500);
+    }
+
+    /* ==========================================
+       2. POPUP STEPS
+    ========================================== */
+    function openReport(){
+      $("reportPopup").style.display = "flex";
+      goStep(1);
+    }
+    function closeReport(){ $("reportPopup").style.display = "none"; }
+
+    function goStep(n){
+      [1,2,3].forEach(i => $("step"+i).style.display = (i===n) ? "block" : "none");
+      const titles = {
+        1:["What's the problem?","Choose a category"],
+        2:[chosenCat,"Now pick what best describes it"],
+        3:["Add details","Almost done"]
+      };
+      $("popupTitle").textContent = titles[n][0];
+      $("popupSub").textContent = titles[n][1];
+      if(n === 3) showLocText();
+    }
+
+    // Step 1: category cards
+     $("categoryGrid").innerHTML = Object.keys(TAXONOMY).map(name =>
+  `<button class="cat-card" onclick="pickCategory('${name.replace(/'/g,"\\'")}')">${name}</button>`).join("");
+
+    // Step 2: sub-categories
+    function pickCategory(name){
+      chosenCat = name;
+      $("subList").innerHTML = TAXONOMY[name].subs.map((s,i) =>
+        `<button class="sub-item" onclick="pickSub(${i})">${s}</button>`).join("");
+      goStep(2);
+    }
+
+    // Step 3: details + routing
+    function pickSub(i){
+      chosenSub = TAXONOMY[chosenCat].subs[i];
+      $("selectedBox").innerHTML =
+        `<b>${chosenCat}</b><br>${chosenSub}<small>Goes to: ${TAXONOMY[chosenCat].route}</small>`;
+      goStep(3);
+    }
+
+    function showLocText(){
+      $("locText").textContent = chosenLoc
+        ? "Location set ✓ (" + chosenLoc.lat.toFixed(4) + ", " + chosenLoc.lng.toFixed(4) + ")"
+        : "No location chosen yet";
+    }
+
+    function getLocation(){
+      if(!navigator.geolocation) return toast("Your browser can't share location.");
+      navigator.geolocation.getCurrentPosition(p => {
+        chosenLoc = {lat:p.coords.latitude, lng:p.coords.longitude};
+        cityMap.setView([chosenLoc.lat, chosenLoc.lng], 16);
+        showLocText();
+      }, () => toast("Location is blocked. Allow it in your browser, or pick on the map."));
+    }
+
+    // "Select Location on Map": hide popup, wait for one tap on the map
+    function pickOnMap(){
+      pickingMode = true;
+      closeReport();
+      document.getElementById("map").scrollIntoView({behavior:"smooth", block:"center"});
+      toast("Tap the map where the problem is.");
+    }
+
+    function submitReport(){
+      if(!chosenLoc) return toast("Please add the location first.");
+      const fd = new FormData();
+      fd.append("category", chosenCat);
+      fd.append("subcategory", chosenSub);
+      fd.append("lat", chosenLoc.lat);
+      fd.append("lng", chosenLoc.lng);
+      fd.append("description", $("descInput").value);
+      if($("photoInput").files[0]) fd.append("photo", $("photoInput").files[0]);
+
+      // Later, when the backend is ready:
+      // fetch("/api/issues", {method:"POST", body: fd});
+      console.log([...fd.entries()]);
+
+      addPin({title: chosenSub, category: chosenCat, ward: "", lat: chosenLoc.lat, lng: chosenLoc.lng, status: "OPEN", reports: 1});
+
+      // reset the form
+      chosenLoc = null; $("descInput").value = ""; $("photoInput").value = "";
+      closeReport();
+      toast("Report submitted. Thank you!");
+    }
+
+    /* ==========================================
+       3. MAP
+    ========================================== */
+    const STATUS_COLORS = {
+      OPEN:"#D64545", CLAIMED_RESOLVED:"#E8A100",
+      VERIFIED_CLOSED:"#2E8B57", DISPUTED:"#7A1020"
+    };
+    const STATUS_LABELS = {
+      OPEN:"Open", CLAIMED_RESOLVED:"Fixed? Needs your check",
+      VERIFIED_CLOSED:"Verified fixed", DISPUTED:"Disputed (still broken)"
+    };
+
+    // Sample pins for the demo (the backend will replace these later)
+    const issues = [
+      {title:"Deep pothole near bus stop", category:"Roads & Footpaths", ward:"RR Nagar", lat:12.9266, lng:77.5190, status:"OPEN", reports:7},
+      {title:"Garbage piling at corner", category:"Solid Waste & Sanitation", ward:"Jayanagar", lat:12.9250, lng:77.5830, status:"DISPUTED", reports:4},
+      {title:"Streetlight not working", category:"Streetlights & Electrical", ward:"Koramangala", lat:12.9352, lng:77.6245, status:"CLAIMED_RESOLVED", reports:3},
+      {title:"Sewage overflow on main road", category:"Drainage & Sewage", ward:"Whitefield", lat:12.9698, lng:77.7500, status:"OPEN", reports:9},
+      {title:"Road cave-in after rain", category:"Roads & Footpaths", ward:"RR Nagar", lat:12.9355, lng:77.5140, status:"VERIFIED_CLOSED", reports:2}
+    ];
+
+    const cityMap = L.map("map").setView([12.9716, 77.5946], 12);
+
+    // CARTO tiles work even when the page is opened as a file
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      attribution: "© OpenStreetMap contributors © CARTO",
+      subdomains: "abcd",
+      maxZoom: 20
+    }).addTo(cityMap);
+
+    function addPin(i){
+      const pin = L.circleMarker([i.lat, i.lng], {
+        radius: 9 + Math.min(i.reports || 1, 8),
+        color: "#ffffff", weight: 2,
+        fillColor: STATUS_COLORS[i.status], fillOpacity: 0.95
+      }).addTo(cityMap);
+
+      pin.bindPopup(
+        "<b>" + i.title + "</b><br>" +
+        i.category + (i.ward ? " • " + i.ward : "") + "<br>" +
+        "<span style='color:" + STATUS_COLORS[i.status] + ";font-weight:bold'>" +
+        STATUS_LABELS[i.status] + "</span>"
+      );
+    }
+    issues.forEach(addPin);
+
+    // Tap an empty spot on the map
+    let tempMarker = null;
+    cityMap.on("click", e => {
+      const lat = e.latlng.lat, lng = e.latlng.lng;
+
+      if(pickingMode){                      // came from "Select Location on Map"
+        pickingMode = false;
+        chosenLoc = {lat, lng};
+        $("reportPopup").style.display = "flex";
+        goStep(3);
+        return;
+      }
+
+      if(tempMarker) cityMap.removeLayer(tempMarker);
+      tempMarker = L.marker([lat, lng]).addTo(cityMap)
+        .bindPopup(
+          "<b>Report a problem here?</b><br>" +
+          "<button class='popup-report-btn' onclick='reportHere(" + lat + "," + lng + ")'>Report an issue here</button>"
+        ).openPopup();
+    });
+
+    function reportHere(lat, lng){
+      chosenLoc = {lat, lng};
+      if(tempMarker){ cityMap.removeLayer(tempMarker); tempMarker = null; }
+      openReport();
+    }
+    </script>
+
+</body>
+</html>

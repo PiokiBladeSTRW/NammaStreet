@@ -1,0 +1,752 @@
+/* =================================
+   1. GLOBAL RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =================================
+   2. WEBSITE COLOUR THEME
+================================= */
+
+:root {
+
+    --primary: #176B50;
+    --dark-green: #104B3B;
+
+    --background: #F5F7F2;
+    --white: #FFFFFF;
+
+    --text: #202B27;
+    --muted: #78847D;
+
+    --accent: #E9A23B;
+
+}
+
+
+/* =================================
+   3. BODY
+================================= */
+
+body {
+
+    background-color: var(--background);
+
+    color: var(--text);
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+/* =================================
+   4. MAIN CONTAINER
+================================= */
+
+.website-container {
+
+    padding: 30px 50px;
+
+}
+
+
+/* =================================
+   5. HEADING
+================================= */
+
+h1 {
+
+    color: var(--primary);
+
+    font-size: 36px;
+
+}
+
+
+/* =================================
+   6. TAGLINE
+================================= */
+
+p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin-top: 5px;
+
+}
+/* =================================
+   7. NAVBAR
+================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 50px;
+    background-color: var(--white);
+}
+
+/* BRANDING */
+
+.brand h1 {
+    color: var(--primary);
+    font-size: 30px;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 5px;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.nav-links a.active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+}
+/* =================================
+   10. MAIN CONTENT
+================================= */
+
+.main-content {
+    display: flex;
+    padding: 25px 50px;
+}
+
+
+/* =================================
+   11. MAP SECTION
+================================= */
+
+.map-section {
+    width: 60%;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.map-heading h2 {
+    font-size: 20px;
+    color: var(--text);
+}
+
+.map-heading p {
+    color: var(--muted);
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+
+/* =================================
+   12. LEAFLET MAP
+================================= */
+
+#map {
+    width: 100%;
+    height: 450px;
+    border-radius: 10px;
+    z-index: 1;
+}
+/* =================================
+   13. MAIN HOMEPAGE LAYOUT
+================================= */
+
+.main-content {
+    display: flex;
+    align-items: stretch;
+    gap: 25px;
+    padding: 25px 50px;
+}
+
+
+/* =================================
+   14. MAP SECTION
+================================= */
+
+.map-section {
+    width: 60%;
+    background: var(--white);
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+#map {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #E8EEE9;
+}
+
+.map-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--muted);
+}
+
+.map-placeholder span {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.map-placeholder h3 {
+    color: var(--dark-green);
+    margin-bottom: 8px;
+}
+
+
+/* =================================
+   15. RIGHT SECTION
+================================= */
+
+.right-section {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* =================================
+   16. WELCOME CARD
+================================= */
+
+.welcome-card {
+    background: var(--dark-green);
+    color: var(--white);
+    padding: 28px;
+    border-radius: 16px;
+}
+
+.small-heading {
+    color: #B8DCCB;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.welcome-card h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.welcome-card p:last-child {
+    color: #D8E8DF;
+    line-height: 1.6;
+}
+
+/* =================================
+   17. REPORT CARD
+================================= */
+
+.report-card {
+    background: var(--white);
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.report-icon {
+    width: 48px;
+    height: 48px;
+    background: #E8F2EC;
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.report-card h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.report-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.report-button {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.report-button:hover {
+    background: var(--dark-green);
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   18. NAVIGATION ANIMATIONS
+================================= */
+
+.nav-links a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 3px;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* =================================
+   19. NAVIGATION HOVER MOVEMENT
+================================= */
+
+.nav-links a:hover {
+    transform: translateY(-3px);
+}
+/* REPORT FORM OPTIONS */
+
+.report-option {
+    margin-top: 18px;
+}
+
+.report-option label {
+    display: block;
+    color: var(--primary);
+    font-weight: bold;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.report-option input[type="file"] {
+    width: 100%;
+    font-size: 13px;
+}
+
+.location-button {
+    background: #E8F2EC;
+    color: var(--primary);
+    border: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.report-option textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DCE5DE;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+/* =================================
+   20. POPUP OVERLAY
+================================= */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(16, 45, 34, 0.55);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    z-index: 1000;
+}
+
+
+/* =================================
+   21. COMPLAINT POPUP
+================================= */
+
+.complaint-popup {
+    background: var(--white);
+
+    width: 100%;
+    max-width: 520px;
+
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =================================
+   22. POPUP HEADER
+================================= */
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    margin-bottom: 25px;
+}
+
+.popup-header h2 {
+    color: var(--dark-green);
+    margin-bottom: 8px;
+}
+
+.close-popup {
+    border: none;
+    background: none;
+
+    font-size: 28px;
+    color: var(--muted);
+
+    cursor: pointer;
+}
+
+
+/* =================================
+   23. FORM GROUPS
+================================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #DCE5DE;
+    border-radius: 9px;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+
+    outline: none;
+}
+
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+}
+
+
+/* =================================
+   24. PHOTO UPLOAD
+================================= */
+
+.upload-box {
+    background: #F5F8F5;
+
+    border: 2px dashed #B8CCBF;
+    border-radius: 12px;
+
+    padding: 22px;
+
+    text-align: center;
+}
+
+.upload-box span {
+    font-size: 30px;
+}
+
+.upload-box p {
+    margin: 10px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.upload-box input {
+    max-width: 100%;
+    font-size: 12px;
+}
+
+
+/* =================================
+   25. LOCATION BUTTONS
+================================= */
+
+.location-button,
+.manual-location {
+    width: 100%;
+
+    padding: 13px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    margin-bottom: 10px;
+}
+
+.location-button {
+    background: #E8F2EC;
+    color: var(--primary);
+    border: none;
+}
+
+.manual-location {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+
+/* =================================
+   26. SUBMIT BUTTON
+================================= */
+
+.submit-report {
+    width: 100%;
+
+    background: var(--primary);
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 15px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.submit-report:hover {
+    background: var(--dark-green);
+}
+
+.privacy-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 15px;
+}
+/* =================================
+   27. FINAL HOMEPAGE LAYOUT FIX
+================================= */
+
+.website-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 55px;
+    background: var(--white);
+}
+
+
+/* MAIN CONTENT */
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1450px;
+
+    margin: 0 auto;
+    padding: 30px 45px;
+
+    align-items: start;
+}
+
+
+/* MAP SECTION */
+
+.map-section {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* RIGHT SECTION */
+
+.right-section {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* REPORT CARD */
+
+.report-card {
+    width: 100%;
+}
+
+
+/* MAP PLACEHOLDER */
+
+#map {
+    min-height: 450px;
+}
+
+
+/* POPUP SCROLLING */
+
+.complaint-popup {
+    overflow-y: auto;
+}
+
+
+/* =================================
+   28. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 850px) {
+
+    .main-content {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .navbar {
+        padding: 20px;
+    }
+
+    .map-section,
+    .right-section {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 25px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .complaint-popup {
+        padding: 20px;
+    }
+
+}
+
+/* =================================
+   29. CATEGORY POPUP (3 steps)
+================================= */
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat-card{background:var(--white);border:1px solid #DCE5DE;border-radius:12px;padding:18px 14px;
+  text-align:left;cursor:pointer;font-size:14px;font-weight:bold;color:var(--text);transition:.2s}
+.cat-card:hover{border-color:var(--primary);background:#E8F2EC;transform:translateY(-2px)}
+.sub-item{display:block;width:100%;text-align:left;background:var(--white);border:1px solid #DCE5DE;
+  border-radius:10px;padding:14px;margin-bottom:10px;font-size:14px;cursor:pointer;color:var(--text)}
+.sub-item:hover{border-color:var(--primary);background:#E8F2EC}
+.back-btn{background:none;border:none;color:var(--primary);font-weight:bold;cursor:pointer;margin-bottom:14px;font-size:14px}
+.selected-box{background:#E8F2EC;border-radius:10px;padding:14px;margin-bottom:20px;font-size:14px;color:var(--text)}
+.selected-box small{display:block;color:var(--muted);margin-top:4px}
+.hint-text{font-size:12px;color:var(--muted);margin:0}
+
+/* =================================
+   30. MAP LEGEND, MAP POPUP BUTTON, TOAST
+================================= */
+.map-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;color:var(--muted)}
+.map-legend span{display:flex;align-items:center;gap:6px}
+.map-legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+.popup-report-btn{margin-top:8px;background:var(--primary);color:#fff;border:none;border-radius:8px;
+  padding:9px 14px;font-weight:bold;cursor:pointer}
+.popup-report-btn:hover{background:var(--dark-green)}
+
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);
+  background:var(--dark-green);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;
+  opacity:0;pointer-events:none;transition:.3s;z-index:3000;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:500px){.category-grid{grid-template-columns:1fr}}
