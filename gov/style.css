@@ -1,0 +1,53 @@
+
+/* Navigation Bar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: white;
+    padding: 15px 30px;
+
+    border-bottom: 1px solid #d9e1e5;
+}
+
+/* Website Branding */
+
+.brand h1 {
+    font-size: 34px;
+    color: #075e66;
+}
+
+.brand p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+/* Navigation Links */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: #526579;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    padding: 12px 18px;
+    border-radius: 30px;
+}
+
+/* Active Navigation Link */
+
+.navigation .active {
+    background-color: #075e66;
+    color: white;
+}
+
