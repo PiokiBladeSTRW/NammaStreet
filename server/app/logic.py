@@ -81,3 +81,6 @@ class WardHandler:
 
     def obtain_ward(self, lat, lng):
         return 10
+
+    def obtain_corp(self, ward):
+        return "BMNC"
