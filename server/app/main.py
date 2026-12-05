@@ -7,6 +7,9 @@ import server.app.logic as logic
 app = FastAPI()
 imgVerify = logic.ImageVerifier()
 
+BASE_DIR = Path(__file__).parent.parent.parent
+UPLOAD_DIR = BASE_DIR / "uploads"
+
 @app.post("/api/issues")
 def raise_issue(
     title: str = Form(...),
@@ -18,9 +21,14 @@ def raise_issue(
 
     if( not imgVerify.is_valid_image(image.file, lat, lng)):
         return -1
+    
+    file_name = uuid.uuid4()
+    file_dest = UPLOAD_DIR / file_name
 
+    image.file.seek(0)
+    with file_dest.open("wb") as file_handler:
+        shutil.copyfileobj(image.file, file_handler)
 
-    pass
 
 @app.get("/api/issues")
 def fetch_issue(
