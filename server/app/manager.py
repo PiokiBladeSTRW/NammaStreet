@@ -1,16 +1,18 @@
-from server.app.database import db_handler as db
+from server.app.database import db_handler
 import server.app.logic as logic
 
 import uuid
 from PIL import Image
 from pathlib import Path
 
-imgVerify = logic.ImageVerifier()
-wardHandler = logic.WardHandler()
 
 class IssueManager():
     def __init__(self):
-        db.setup_database()
+        self.db = db_handler()
+        self.imgVerify = logic.ImageVerifier()
+        self.wardHandler = logic.WardHandler()
+
+        self.db.setup_database()
 
         self.BASE_DIR = Path(__file__).parent.parent.parent
         self.UPLOAD_DIR = self.BASE_DIR / "uploads"
@@ -23,24 +25,24 @@ class IssueManager():
 
         file_name = self.image_handle(image_file, lat, lng)
 
-        ward= wardHandler.obtain_ward(lat, lng)
+        ward= self.wardHandler.obtain_ward(lat, lng)
         corp ="none"
         dept = self.category_to_dept.get(category, "Other")
         image_url = f"/uploads/{file_name}"
 
-        db.add_issue(title, category, lat, lng, ward, corp, image_url, desc, dept)       
+        self.db.add_issue(title, category, lat, lng, ward, corp, image_url, desc, dept)       
         
 
     def fetch_issues(self, ward, category, status, corp, sort):
 
-        result = db.get_issues(ward, category, status, corp, sort)
+        result = self.db.get_issues(ward, category, status, corp, sort)
 
         return result
         
 
     def image_handle(self, image_file, lat:float, lng:float):
         # Image Verification and Storage
-        if( not imgVerify.is_valid_image(image_file, lat, lng)):
+        if( not self.imgVerify.is_valid_image(image_file, lat, lng)):
             raise BaseException
     
         file_name = f"{uuid.uuid4().hex}.jpg"
