@@ -30,5 +30,4 @@ def fetch_issue(
     corp: str| None = None,
     sort: str = "Newest"
 ):
-    # Fetch All data based on the filters, into a JSON, arranged based on sort into arra of JSONS
-    pass
+    IssueManager.fetch_issues(ward, category, status, corp, sort)

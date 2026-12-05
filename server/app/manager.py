@@ -31,8 +31,12 @@ class IssueManager():
         db.add_issue(title, category, lat, lng, ward, corp, image_url, desc, dept)       
         
 
-    def fetch_issues(self):
-        pass
+    def fetch_issues(self, ward, category, status, corp, sort):
+
+        result = db.get_issues(ward, category, status, corp, sort)
+
+        return result
+        
 
     def image_handle(self, image_file, lat:float, lng:float):
         # Image Verification and Storage

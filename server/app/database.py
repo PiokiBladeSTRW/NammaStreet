@@ -71,3 +71,38 @@ class db_handler:
         conn.commit()
         conn.close()
 
+    def get_issues(self, ward: int, category: str, status: str, corp: str, sort: str ) -> list[dict]:
+
+        conn = sqlite3.connect(self.DB_NAME)
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+
+        query = "SELECT * FROM issues WHERE 1=1"
+        params = []
+
+        # Attachment of Filters and Sorting
+        filters = {
+            "ward": ward,
+            "category": category,
+            "status": status,
+            "corp": corp,
+        }
+
+        sort_options = {
+            "Newest": "time_raised DESC",
+            "Oldest": "time_raised ASC"
+        }
+
+        for column, value in filters.items():
+            if value is not None:
+                query += f" AND {column} = ?"
+                params.append(value)
+
+        order_by = sort_options.get(sort, "time_raised DESC")
+        query += f" ORDER BY {order_by}"
+
+        cursor.execute(query, params)
+        rows = cursor.fetchall()
+        conn.close()    
+
+        return [dict(row) for row in rows]
