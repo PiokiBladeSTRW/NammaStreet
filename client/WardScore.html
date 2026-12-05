@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WardScore | NammaStreet</title>
+
+    <link rel="stylesheet" href="Wardscorestyle.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <div class="brand">
+            <h1>NammaStreet</h1>
+            <p>Your city. Your voice. Our responsibility.</p>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="WardScore.html" class="active">Ward Scores</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="page-container">
+
+        <section class="page-heading">
+
+            <span class="eyebrow">CIVIC PERFORMANCE DASHBOARD</span>
+
+            <h2>Know Your Ward.</h2>
+
+            <p>
+                Every ward tells a story. Discover how your neighbourhood
+                is performing and how civic issues are being addressed.
+            </p>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <span>Total Wards</span>
+                <h3>198</h3>
+                <p>Across Bengaluru</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Average Ward Score</span>
+                <h3>--</h3>
+                <p>Awaiting live data</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Issues Resolved</span>
+                <h3>--</h3>
+                <p>Awaiting live data</p>
+            </div>
+
+        </section>
+
+
+        <!-- WARD SCORE SECTION -->
+
+        <section class="ward-section">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="eyebrow">WARD PERFORMANCE</span>
+                    <h2>Explore Ward Scores</h2>
+                </div>
+
+                <select id="wardFilter">
+                    <option value="all">All Wards</option>
+                    <option value="high">High Performing</option>
+                    <option value="medium">Moderate</option>
+                    <option value="low">Needs Attention</option>
+                </select>
+
+            </div>
+
+
+            <!-- WARD CARDS -->
+
+            <div class="ward-grid">
+
+                <div class="ward-card" data-category="high">
+
+                    <div class="ward-top">
+                        <span class="ward-number">WARD 01</span>
+                        <span class="status high">High</span>
+                    </div>
+
+                    <h3>Ward Name</h3>
+
+                    <div class="score">
+                        <span>Ward Score</span>
+                        <strong>--/100</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill high-fill"
+                             style="width: 0%">
+                        </div>
+                    </div>
+
+                    <p class="ward-description">
+                        Performance data will appear here.
+                    </p>
+
+                </div>
+
+
+                <div class="ward-card" data-category="medium">
+
+                    <div class="ward-top">
+                        <span class="ward-number">WARD 02</span>
+                        <span class="status medium">Moderate</span>
+                    </div>
+
+                    <h3>Ward Name</h3>
+
+                    <div class="score">
+                        <span>Ward Score</span>
+                        <strong>--/100</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill medium-fill"
+                             style="width: 0%">
+                        </div>
+                    </div>
+
+                    <p class="ward-description">
+                        Performance data will appear here.
+                    </p>
+
+                </div>
+
+
+                <div class="ward-card" data-category="low">
+
+                    <div class="ward-top">
+                        <span class="ward-number">WARD 03</span>
+                        <span class="status low">Needs Attention</span>
+                    </div>
+
+                    <h3>Ward Name</h3>
+
+                    <div class="score">
+                        <span>Ward Score</span>
+                        <strong>--/100</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill low-fill"
+                             style="width: 0%">
+                        </div>
+                    </div>
+
+                    <p class="ward-description">
+                        Performance data will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <h3>NammaStreet</h3>
+        <p>Your city. Your voice. Our responsibility.</p>
+    </footer>
+
+
+    <script>
+
+        const wardFilter = document.getElementById("wardFilter");
+
+        wardFilter.addEventListener("change", function () {
+
+            const selected = this.value;
+
+            const cards = document.querySelectorAll(".ward-card");
+
+            cards.forEach(function (card) {
+
+                if (selected === "all" ||
+                    card.dataset.category === selected) {
+
+                    card.style.display = "block";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
