@@ -1,137 +1,225 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NammaStreet | Your City. Your Voice.</title>
-<!-- Leaflet Map CSS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <title>NammaStreet | Your City. Your Voice.</title>
 
-<link rel="stylesheet" href="homestyle.css">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="homestyle.css">
 
 </head>
 
 <body>
 
-<div class="website-container">
+    <div class="website-container">
 
-    <!-- NAVBAR -->
-    <header class="navbar">
+        <!-- =================================
+             NAVBAR
+        ================================== -->
 
-        <div class="brand">
-            <h1>NammaStreet</h1>
-            <p>Your city. Your voice. Our responsibility.</p>
+        <header class="navbar">
+
+            <div class="brand">
+                <h1>NammaStreet</h1>
+                <p>Your city. Your voice. Our responsibility.</p>
+            </div>
+
+            <nav class="nav-links">
+                <a href="homepg.html" class="active">Home</a>
+                <a href="#">Ward Scores</a>
+            </nav>
+
+        </header>
+
+
+        <!-- =================================
+             MAIN HOMEPAGE CONTENT
+        ================================== -->
+
+        <main class="main-content">
+
+            <!-- LEFT SIDE: MAP -->
+
+            <section class="map-section">
+
+                <div class="map-heading">
+                    <h2>Explore Your Neighbourhood</h2>
+                    <p>Discover civic issues around your city.</p>
+                </div>
+
+                <div id="map">
+
+                    <!-- Temporary map placeholder -->
+
+                    <div class="map-placeholder">
+                        <span>📍</span>
+                        <h3>Your neighbourhood, mapped.</h3>
+                        <p>Interactive civic issue map coming soon.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT SIDE: INFORMATION -->
+
+            <section class="right-section">
+
+                <!-- WELCOME CARD -->
+
+                <div class="welcome-card">
+
+                    <p class="small-heading">WELCOME TO NAMMASTREET</p>
+
+                    <h2>Your city deserves better.</h2>
+
+                    <p>
+                        Discover local issues, raise your voice
+                        and help make your neighbourhood better.
+                    </p>
+
+                </div>
+
+
+                <!-- REPORT COMPLAINT CARD -->
+
+                <div class="report-card">
+
+                    <div class="report-icon">+</div>
+
+                    <h2>Something needs fixing?</h2>
+
+                    <p>
+                        Report civic issues in your neighbourhood
+                        and help bring attention to them.
+                    </p>
+
+                    <button class="report-button">
+                        Report an Issue
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =================================
+         COMPLAINT REPORT POPUP
+    ================================== -->
+
+    <div class="popup-overlay">
+
+        <div class="complaint-popup">
+
+            <!-- POPUP HEADER -->
+
+            <div class="popup-header">
+
+                <div>
+                    <p class="small-heading">NAMMASTREET</p>
+                    <h2>Report an Issue</h2>
+                    <p>Help us make your neighbourhood better.</p>
+                </div>
+
+                <button class="close-popup">&times;</button>
+
+            </div>
+
+
+            <!-- ISSUE CATEGORY -->
+
+            <div class="form-group">
+
+                <label>Select Issue Category</label>
+
+                <select>
+                    <option value="">Choose a category</option>
+                    <option>Roads & Potholes</option>
+                    <option>Garbage & Waste</option>
+                    <option>Water Supply</option>
+                    <option>Streetlights</option>
+                    <option>Drainage & Sewage</option>
+                    <option>Public Infrastructure</option>
+                    <option>Other</option>
+                </select>
+
+            </div>
+
+
+            <!-- PHOTO UPLOAD -->
+
+            <div class="form-group">
+
+                <label>Upload Issue Photo</label>
+
+                <div class="upload-box">
+
+                    <span>📸</span>
+
+                    <p>Choose a photograph of the issue</p>
+
+                    <input type="file" accept="image/*">
+
+                </div>
+
+            </div>
+
+
+            <!-- LOCATION -->
+
+            <div class="form-group">
+
+                <label>Issue Location</label>
+
+                <button type="button" class="location-button">
+                    📍 Use My Current Location
+                </button>
+
+                <button type="button" class="manual-location">
+                    Select Location on Map
+                </button>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label>Describe the Issue</label>
+
+                <textarea
+                    rows="4"
+                    placeholder="Tell us what happened and where...">
+                </textarea>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button type="button" class="submit-report">
+                Submit Complaint →
+            </button>
+
+            <p class="privacy-note">
+                Your report helps make civic services more accountable.
+            </p>
+
         </div>
 
-        <nav class="nav-links">
-            <a href="homepg.html" class="active">Home</a>
-            <a href="#">Ward Scores</a>
-        </nav>
-
-        <!-- MAIN HOMEPAGE CONTENT -->
-
-<main class="main-content">
-
-  <main class="main-content">
-
-<!-- LEFT SIDE: MAP -->
-<section class="map-section">
-
-    <div class="map-heading">
-        <h2>Explore Your Neighbourhood</h2>
-        <p>Discover civic issues around your city.</p>
     </div>
-
-    <div id="map">
-        <!-- Map will be connected by the JavaScript team member -->
-        <div class="map-placeholder">
-            <span>📍</span>
-            <h3>Your neighbourhood, mapped.</h3>
-            <p>Interactive civic issue map coming soon.</p>
-        </div>
-    </div>
-
-</section>
-
-
-<!-- RIGHT SIDE: INFORMATION -->
-<section class="right-section">
-
-    <div class="welcome-card">
-        <p class="small-heading">WELCOME TO NAMMASTREET</p>
-
-        <h2>Your city deserves better.</h2>
-
-        <p>
-            Discover local issues, raise your voice
-            and help make your neighbourhood better.
-        </p>
-    </div>
-
-
-    <!-- REPORT COMPLAINT CARD -->
-    <div class="report-card">
-
-        <div class="report-icon">+</div>
-
-        <h2>Something needs fixing?</h2>
-
-        <p>
-            Report civic issues in your neighbourhood
-            and help bring attention to them.
-        </p>
-
-        <button class="report-button">
-            Report an Issue
-        </button>
-
-        <input type="file" id="issue-photo" accept="image/*">
-
-</div>
-
-
-<!-- LOCATION -->
-
-<div class="report-option">
-
-    <button type="button" class="location-button">
-        📍 Add Location
-    </button>
-
-</div>
-
-
-<!-- ISSUE DESCRIPTION -->
-
-<div class="report-option">
-
-    <textarea
-        placeholder="Describe the civic issue..."
-        rows="3">
-    </textarea>
-
-</div>
-
-    </div>
-
-</section>
-
-</main>
-    </section>
-
-</main>
-
-    </header>
-
-</div>
-<!-- Leaflet Map JavaScript -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<!-- Your JavaScript -->
-<script src="script.js"></script>
 
 </body>
 </html>
