@@ -49,3 +49,14 @@ def fetch_issue(
     sort: str = "Newest"
 ):
     return IssueManager.fetch_issues(ward, category, status, corp, sort)
+
+
+@app.patch("/api/issues/{issue_id}/status")
+def change_status(
+    issue_id: int, 
+    status: str):
+
+    if not manager.update_status(issue_id, status):
+        raise HTTPException(status_code=404, detail="Issue not found")
+    
+    return {"status": "ok"}

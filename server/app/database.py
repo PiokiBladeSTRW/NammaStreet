@@ -120,8 +120,11 @@ class db_handler:
         else:
             cursor.execute("UPDATE issues SET status = ? WHERE id = ?", (status, issue_id))
 
+        success = cursor.rowcount >0
         conn.commit()
         conn.close()
+
+        return success
 
     def get_ward_scores(self) -> list[dict]:
         conn = sqlite3.connect(self.DB_NAME)

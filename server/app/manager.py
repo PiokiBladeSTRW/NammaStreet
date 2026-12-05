@@ -42,7 +42,7 @@ class IssueManager():
         return result
 
     def update_status(self, issue_id: int, status: str):
-        self.db.update_status(issue_id, status)
+        return self.db.update_status(issue_id, status)
 
     def get_ward_scores(self):
         return self.db.get_ward_scores() 
