@@ -74,3 +74,10 @@ class ImageVerifier:
             return 0
 
         return 1
+
+class WardHandler:
+    def __init__(self):
+        pass
+
+    def obtain_ward(self, lat, lng):
+        return 10
