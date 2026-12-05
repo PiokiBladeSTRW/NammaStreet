@@ -12,24 +12,22 @@ async function loadDashboard() {
 
 function populateWardDropdown() {
   const select = document.getElementById("ward-filter");
+  const current = select.value;
   const wards = [...new Set(allIssues.map(i => i.ward))].sort((a, b) => a - b);
   select.innerHTML = `<option value="all">All Wards</option>` +
     wards.map(w => `<option value="${w}">Ward ${w}</option>`).join("");
+  if (current) select.value = current;
 }
 
 function updateStats() {
   const stats = document.querySelectorAll(".gov-stat h2");
   const pending = allIssues.filter(i => i.status === "Pending").length;
   const resolved = allIssues.filter(i => i.status === "Resolved").length;
-  const escalated = allIssues.filter(i => i.status === "Escalated").length;
-  if (stats.length >= 4) {
+  if (stats.length >= 3) {
     stats[0].textContent = allIssues.length;
     stats[1].textContent = pending;
     stats[2].textContent = resolved;
-    stats[3].textContent = escalated;
   }
-  const escCount = document.querySelector(".escalation-summary h2");
-  if (escCount) escCount.textContent = escalated;
 }
 
 function renderTable() {
@@ -62,12 +60,12 @@ function renderTable() {
       <td>${i.category}</td>
       <td>
         <select onchange="updateStatus(${i.id}, this.value)">
-          ${["Pending", "In Progress", "Resolved", "Escalated"].map(s =>
+          ${["Pending", "In Progress", "Resolved"].map(s =>
             `<option value="${s}" ${i.status === s ? "selected" : ""}>${s}</option>`
           ).join("")}
         </select>
       </td>
-      <td>${i.status === "Escalated" ? "High" : "Normal"}</td>
+      <td>${i.dept || "General"}</td>
     </tr>
   `).join("");
 }
